@@ -47,9 +47,9 @@ button:disabled { opacity:.48; cursor:not-allowed }
 .btn.ghost { background:transparent; color:var(--accent); border-color:var(--line) }
 .btn.ghost:hover { background:#eaf0f8 }
 .file-menu { position:relative }
-.file-menu summary { list-style:none; font-size:16px; letter-spacing:2px; padding:10px; border:1px solid var(--line); border-radius:9px; min-width:44px; min-height:44px; text-align:center }
+
 summary::-webkit-details-marker { display:none }
-.file-actions { position:absolute; z-index:20; right:0; top:50px; width:210px; padding:8px; background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:0 12px 32px #10202e20 }
+.file-actions { position:absolute; z-index:20; right:0; top:calc(100% + 6px); width:210px; padding:8px; background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:0 12px 32px #10202e20 }
 .file-actions .btn { display:flex; width:100%; border:0; justify-content:flex-start }
 .section-head { display:flex; justify-content:space-between; align-items:center; gap:18px; margin-bottom:24px }
 h2 { font-size:32px; font-weight:500; letter-spacing:-1.3px; margin:0; line-height:1.2 }
@@ -99,38 +99,38 @@ table { width:100%; border-collapse:collapse }
 .hist th .sub { display:block; font-size:10px; margin-top:4px }
 .hist thead th { font:10px var(--mono); color:var(--faint); padding-bottom:18px }
 .hist .metric-column { width:28% }
-.hist thead input { background:white; font-size:12px; text-align:center; font-weight:500 }
+.hist thead input { background:transparent; border:0; border-radius:0; font-size:12px; text-align:center; font-weight:500 }
 .hist td { padding:7px 0 7px 14px; vertical-align:top }
 .hist td input[type=number] { text-align:right }
 .hist tbody tr { border-top:1px solid var(--line) }
-.hist td .override { margin:4px 0 0; justify-content:flex-end; width:100% }
+.annual-override { margin-top:10px; font-size:12px }
 .roic-feedback { display:block; font:10px/1.5 var(--disp); color:var(--muted); text-align:right }
 .hist .roic-row th,.hist .roic-row td { padding-top:18px }
 .valuation-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start }
 .valuation-grid > .panel,.valuation-grid > .about { margin:0 }
-#resultsPanel { grid-column:1/-1; background:var(--surface); color:var(--ink); padding:25px 30px; border-top:3px solid var(--accent) }
-#resultsPanel .eyebrow { font:10px var(--mono); text-transform:uppercase; letter-spacing:.12em; color:var(--muted) }
+#resultsPanel { grid-column:1/-1; background:#102946; color:#f4f8ff; padding:22px 26px; border:1px solid #16365f }
+#resultsPanel .eyebrow { font:10px var(--mono); text-transform:uppercase; letter-spacing:.12em; color:#bcd0ea }
 .verdict-top { display:flex; justify-content:space-between; align-items:center; gap:18px }
 .stockname { font-size:27px; font-weight:500; line-height:1.3; letter-spacing:-.8px; overflow-wrap:anywhere }
-.stockname .cmp { display:block; font:11px var(--mono); color:var(--muted); margin-top:7px; letter-spacing:0 }
+.stockname .cmp { display:block; font:11px var(--mono); color:#bcd0ea; margin-top:7px; letter-spacing:0 }
 .zonechip { font:600 12px var(--mono); padding:8px 13px; border-radius:6px; color:#fff; white-space:nowrap }
-.gauge { position:relative; margin:64px 10px 0 }
+.gauge { position:relative; margin:52px 10px 0 }
 .gauge-track { display:flex; height:8px; border-radius:6px; overflow:hidden }
 .seg-under { background:var(--z-under) }.seg-buy { background:var(--z-buy) }.seg-fair { background:var(--z-fair) }.seg-exp { background:var(--z-exp) }
 .gauge-marker { position:absolute; top:-8px; transform:translateX(-50%); transition:left .2s }
-.gauge-marker .pin { width:2px; height:24px; background:var(--ink) }
-.gauge-marker .dot { width:8px; height:8px; background:var(--ink); border-radius:50%; position:absolute; top:-2px; left:50%; transform:translateX(-50%) }
-.gauge-marker .qlab { position:absolute; top:-32px; left:50%; transform:translateX(-50%); white-space:nowrap; font:500 14px var(--mono); color:var(--accent) }
-.gauge-scale { height:17px; position:relative; font:10px var(--mono); color:var(--muted); margin-top:12px }
+.gauge-marker .pin { width:2px; height:24px; background:#eaf1fa }
+.gauge-marker .dot { width:8px; height:8px; background:#eaf1fa; border-radius:50%; position:absolute; top:-2px; left:50%; transform:translateX(-50%) }
+.gauge-marker .qlab { position:absolute; top:-32px; left:50%; transform:translateX(-50%); white-space:nowrap; font:500 14px var(--mono); color:#eaf1fa }
+.gauge-scale { height:17px; position:relative; font:10px var(--mono); color:#bcd0ea; margin-top:12px }
 .gauge-scale span { position:absolute; transform:translateX(-50%) }
 .gauge-scale span:first-child { transform:none }.gauge-scale span:last-child { transform:translateX(-100%) }
-.gauge-legend { display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:15px; color:var(--muted); font-size:10px }
+.gauge-legend { display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:15px; color:#c6d6ea; font-size:10px }
 .gauge-legend span { display:inline-flex; align-items:center; gap:6px }
 .gauge-legend i { width:6px; height:6px; border-radius:50% }
-#resultsPanel .gauge > p { color:var(--muted)!important; font-size:10px!important }
-#resultsPanel .gauge > p b { color:var(--muted)!important }
-.fv-callout { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; border-top:1px solid var(--line); margin-top:25px; padding-top:24px }
-.fv-callout .lab { font-size:11px; color:var(--muted); margin-bottom:7px }
+#resultsPanel .gauge > p { color:#bcd0ea!important; font-size:10px!important }
+#resultsPanel .gauge > p b { color:#dfebfb!important }
+.fv-callout { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; border-top:1px solid #405b78; margin-top:25px; padding-top:24px }
+.fv-callout .lab { font-size:11px; color:#bcd0ea; margin-bottom:7px }
 .fv-callout .big,.fv-callout .delta { font:400 30px var(--mono); letter-spacing:-1px }
 
 .mtable td { border-bottom:1px solid var(--line); padding:12px 0; vertical-align:top; font-size:13px }
@@ -174,34 +174,45 @@ table { width:100%; border-collapse:collapse }
 .wordmark b { color:var(--accent-2) }
 .mast-actions,.stock-control,.verdict-tools { display:flex; align-items:center; min-width:0 }
 .mast-actions { gap:10px; margin-left:auto }
-.stock-control { background:var(--surface); border:1px solid var(--line); border-radius:var(--r) }
-#saveStock { display:flex; align-items:center; gap:9px; min-height:44px; min-width:0; max-width:35vw; padding:0 12px; border:0; background:transparent; color:var(--accent); font-weight:600 }
+.stock-control,.modechip { height:28px; border-radius:999px; background:var(--surface) }
+.modechip { display:inline-flex; align-items:center; padding-block:0 }
+.stock-control { border:1px solid var(--line) }
+#saveStock { display:flex; align-items:center; gap:6px; height:100%; min-height:0; min-width:0; max-width:35vw; padding:0 12px; border:0; background:transparent; color:var(--accent); font:500 11px var(--mono) }
 #workingName { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .save-dot { width:9px; height:9px; border-radius:50%; background:#e9ad1d; box-shadow:inset 0 0 0 1px #0002; flex-shrink:0 }
 #saveStock[data-saved="true"] .save-dot { background:var(--good) }
-.file-menu summary { border:0; border-left:1px solid var(--line); border-radius:0; color:var(--accent); min-width:36px }
+.file-menu summary { display:grid; place-items:center; list-style:none; border-left:1px solid var(--line); color:var(--accent); width:26px; height:24px; font-size:12px }
 .visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
-#mainContent { min-width:0; min-height:70vh }
+#mainContent { min-width:0; min-height:0 }
+#viewLibrary .section-head { flex-wrap:nowrap; align-items:center }
+#libNew { flex-shrink:0 }
+@media screen {
+  .wrap { height:100vh; height:100dvh; display:flex; flex-direction:column }
+  .mast,.foot { flex-shrink:0 }
+  #mainContent { display:flex; flex:1; position:relative; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none }
+  #mainContent::-webkit-scrollbar { display:none }
+  .appview { flex:0 0 100%; min-width:0; height:100%; overflow-y:auto; overscroll-behavior-y:contain; scroll-snap-align:start; scroll-snap-stop:always; padding:2px 2px 20px }
+}
 .verdict-heading { position:relative; display:flex; align-items:center; justify-content:space-between; margin-bottom:12px }
 .verdict-heading .eyebrow { margin:0 }
 .verdict-tools { gap:6px }
-.icon-button { display:grid; place-items:center; width:44px; height:44px; list-style:none; color:var(--accent); background:var(--surface-2); border:1px solid var(--line); border-radius:var(--r) }
-.icon-button:hover,.tool-menu[open] .icon-button { background:#e6eef9 }
+.icon-button { display:grid; place-items:center; width:30px; height:28px; list-style:none; color:#dfebfb; background:transparent; border:1px solid #476382; border-radius:6px }
+.icon-button:hover,.tool-menu[open] .icon-button { background:#234568 }
 .search-icon { width:14px; height:14px; border:2px solid currentColor; border-radius:50%; position:relative; transform:translate(-1px,-1px) }
 .search-icon::after { content:''; position:absolute; width:7px; height:2px; left:9px; top:10px; border-radius:1px; background:currentColor; transform:rotate(45deg); transform-origin:left }
-.pencil-icon { font:25px/1 system-ui }
+.pencil-icon { font:20px/1 system-ui }
 .popover { position:absolute; top:calc(100% + 6px); right:0; z-index:12; background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:12px; color:var(--ink); box-shadow:0 6px 24px #10202e21 }
 .search-content { width:min(360px,100%); max-height:50vh; overflow-y:auto }
 .edit-options { display:grid; width:180px; padding:4px }
 .edit-options button { background:none; border:0; text-align:left; color:var(--accent); padding:10px; min-height:44px; font-size:13px }
 .edit-options button:hover { background:var(--surface-2) }
 @media screen and (min-width:761px) {
-  .wrap { display:grid; max-width:1440px; grid-template-columns:clamp(150px,15vw,214px) minmax(0,1fr); column-gap:clamp(18px,3vw,48px) }
+  .wrap { display:grid; grid-template-rows:auto minmax(0,1fr) auto; max-width:1440px; grid-template-columns:clamp(150px,15vw,214px) minmax(0,1fr); column-gap:clamp(18px,3vw,48px) }
   .mast { grid-column:1/-1; margin-bottom:26px; border-bottom:1px solid var(--line) }
   .app-tabs { position:sticky; top:22px; align-self:start; flex-direction:column; gap:5px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:7px; margin:0 }
   .app-tab { justify-content:flex-start; border:0; border-radius:4px; padding:11px 12px }
   .app-tab.active { background:var(--accent); color:#fff }
-  .foot { grid-column:2 }
+  .foot { grid-column:2; margin-top:16px }
 }
 @media screen and (min-width:761px) and (max-width:980px) {
   .wrap { padding-inline:18px }
@@ -212,10 +223,10 @@ table { width:100%; border-collapse:collapse }
   .mast-actions { gap:6px }
   #saveStock { max-width:40vw; padding:0 8px; gap:5px; font-size:12px }
   .file-menu summary { padding-inline:6px; min-width:30px }
-  #mainContent { min-height:calc(100svh - 160px); touch-action:pan-y pinch-zoom }
+
   .hist .metric-column { width:26% }
 
-  .wrap { padding:0 18px calc(105px + env(safe-area-inset-bottom)) }
+  .wrap { padding:0 18px calc(75px + env(safe-area-inset-bottom)) }
   .mast { padding:19px 0 23px }.brand { font-size:23px }.brand-description { display:none }
   .app-tabs { position:fixed; z-index:30; bottom:0; left:0; right:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; margin:0; padding:6px 6px calc(7px + env(safe-area-inset-bottom)); border:0; border-top:1px solid var(--line); background:#fffffff5; backdrop-filter:blur(16px) }
   .app-tab { flex-direction:column; gap:5px; font-size:10px; padding:8px 0 5px; border:0; border-radius:9px; min-height:57px }.app-tab.active { background:#e6eef9 }.nav-icon { font-size:23px }.nav-count { display:none }
@@ -230,7 +241,6 @@ table { width:100%; border-collapse:collapse }
   .hist td { padding:5px 0 5px 4px }
   .hist thead input { font:500 13px var(--mono); padding:4px 1px }
   .hist td input[type=number] { padding:7px 3px }
-  .hist td .override { justify-content:center; flex-wrap:wrap; gap:3px; font-size:10px; min-height:44px }
   .roic-feedback { font-size:10px; overflow-wrap:anywhere }
   .valuation-grid > .panel,.valuation-grid > .about { margin-top:18px }#resultsPanel { padding:24px 18px }.stockname { font-size:22px }.zonechip { font-size:10px; padding:7px 9px }
   .gauge { margin-top:56px }.gauge-legend { gap:9px 12px }.gauge-legend span { font-size:9px }.gauge-scale { font-size:9px }
@@ -241,7 +251,7 @@ table { width:100%; border-collapse:collapse }
   .stocktable td { padding:0; border:0; white-space:normal; text-align:left!important; min-width:0!important }.stocktable td:first-child { grid-column:1/-1; font-size:17px }.stocktable td::before { content:attr(data-label); display:block; font:10px var(--disp); color:var(--muted); margin-bottom:4px }
   .stocktable .tools { grid-column:1/-1; display:flex; justify-content:flex-end; border-top:1px solid var(--line); padding-top:12px }.stocktable .tools::before,.stocktable td:first-child::before { display:none }.stocktable .empty-row { grid-column:1/-1 }
   .libtools { padding:20px }.libtools .btn { flex:1; font-size:11px }.cloud-auth .setup-buttons .btn { flex:1 }
-  .foot { font-size:9px; margin-top:32px }
+  .foot { display:none }
 }
 @media (max-width:360px) {
   .wrap { padding-left:12px; padding-right:12px }.modechip { font-size:9px;padding:6px 8px }.fv-callout .big,.fv-callout .delta { font-size:18px }
@@ -249,7 +259,7 @@ table { width:100%; border-collapse:collapse }
 @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto!important; transition:none!important } }
 @media print {
   body { background:white }.wrap { max-width:none; padding:0 }.mast,.app-tabs,#viewStock,#viewFinancials,#viewLibrary,#viewCloud,.foot,.section-head,.validation-message,.verdict-tools { display:none!important }
-  #viewValuer,#viewValuation { display:block!important }.valuation-grid { display:block }.panel { break-inside:avoid }.valuation-grid > * { margin-top:18px!important }#resultsPanel { print-color-adjust:exact;-webkit-print-color-adjust:exact }.gauge-marker { transition:none }
+  #viewValuation { display:block!important }.valuation-grid { display:block }.panel { break-inside:avoid }.valuation-grid > * { margin-top:18px!important }#resultsPanel { print-color-adjust:exact;-webkit-print-color-adjust:exact }.gauge-marker { transition:none }
 }
 </style>
 </head>
@@ -284,135 +294,6 @@ table { width:100%; border-collapse:collapse }
     <button class="app-tab" type="button" data-view="cloud" aria-controls="viewCloud" aria-current="false"><span class="nav-icon" aria-hidden="true">◉</span><span>Account</span></button>
   </nav>
   <main id="mainContent">
-  <div id="viewValuer">
-    <section class="appview inputs" id="viewStock" aria-labelledby="stockTitle" hidden>
-      <div class="section-head"><h2 id="stockTitle">Assumptions</h2></div>
-<div class="stock-grid"><div><div class="panel">
-        <p class="eyebrow">Market &amp; growth</p>
-        <div class="row-name">
-          <div class="field">
-            <label for="name">Stock name</label>
-            <input type="text" id="name" value="Example Co" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="ccy">Currency</label>
-            <input type="text" id="ccy" value="$" maxlength="3" autocomplete="off">
-          </div>
-        </div>
-        <div class="row2">
-          <div class="field">
-            <label for="cmp">Current price (CMP)</label>
-            <input type="number" id="cmp" value="245" step="any">
-          </div>
-          <div class="field">
-            <label for="dyield">Dividend yield <span class="hint">%</span></label>
-            <input type="number" id="dyield" value="1.0" step="any">
-          </div>
-        </div>
-        <div class="row3">
-          <div class="field">
-            <label for="epsCur">EPS — current yr</label>
-            <input type="number" id="epsCur" value="10" step="any">
-          </div>
-          <div class="field">
-            <label for="epsFwd">EPS — fwd yr</label>
-            <input type="number" id="epsFwd" value="13" step="any">
-          </div>
-          <div class="field">
-            <label for="years">Yrs apart</label>
-            <input type="number" id="years" value="2" step="any">
-          </div>
-        </div>
-      </div>
-<div class="panel">
-        <p class="eyebrow">Returns &amp; hurdle</p>
-        <div class="row2 align-end">
-          <div class="field">
-            <label for="roic">Current ROIC <span class="hint">%</span></label>
-            <input type="number" id="roic" value="18" step="any" readonly aria-describedby="roicSource">
-          </div>
-          <div class="field">
-            <label for="h">Hurdle h <span class="hint">% (cost of capital)</span></label>
-            <input type="number" id="h" value="10" step="any">
-          </div>
-        </div>
-        <label class="override"><input type="checkbox" id="roicManual"> Override current ROIC</label>
-        <p class="unit-note" id="roicSource" role="status">Average of all three annual ROIC values.</p>
-      </div>
-</div><div><div class="panel">
-        <p class="eyebrow">Moat, fade &amp; exponent</p>
-        <div class="field">
-          <label for="moat">Economic moat</label>
-          <select id="moat">
-            <option value="none">None — use 3-yr ROIC trend</option>
-            <option value="nomoat">No moat</option>
-            <option value="cost" selected>Cost advantage</option>
-            <option value="intangible">Brand / intangibles / licences</option>
-            <option value="switching">Switching costs</option>
-            <option value="scale">Efficient scale</option>
-            <option value="network">Network effect</option>
-          </select>
-        </div>
-        <div class="row2 align-end">
-          <div class="field">
-            <label for="Tused">Fade period T <span class="hint">yrs to hurdle</span></label>
-            <input type="number" id="Tused" value="7" step="1" min="1">
-          </div>
-          <div class="field">
-            <label>Suggested T <span class="hint">· moat or trend</span></label>
-            <div class="readout" id="TsuggVal">—</div>
-          </div>
-        </div>
-        <button class="reset" id="resetT" type="button">reset T to suggested</button>
-        <div class="ksugg" style="margin-top:12px"><div class="lab">Exponent α</div><div class="val" id="expoVal">—</div></div>
-
-      </div>
-    </div></div>
-      <div class="section-next"><button class="btn" id="seeValuation" type="button" data-go="valuation" disabled>See valuation</button></div>
-    </section>
-    <section class="appview inputs" id="viewFinancials" aria-labelledby="financialsTitle" hidden>
-      <div class="section-head"><h2 id="financialsTitle">Financials</h2></div>
-<div class="panel">
-        <div class="panel-heading"><div><p class="muted-copy">Enter amounts in the same unit, oldest year first. Change in working capital is optional.</p></div></div>
-        <table class="hist" aria-label="Three years of financial metrics">
-          <colgroup><col class="metric-column"><col span="3"></colgroup>
-          <thead>
-            <tr>
-              <td aria-hidden="true"></td>
-              <th><input type="text" id="y0" value="YEAR 1" aria-label="Year 1 label"></th>
-              <th><input type="text" id="y1" value="YEAR 2" aria-label="Year 2 label"></th>
-              <th><input type="text" id="y2" value="YEAR 3" aria-label="Year 3 label"></th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><th>EBITDA</th>
-              <td><input type="number" class="ebitda" value="1060" step="any"></td>
-              <td><input type="number" class="ebitda" value="1150" step="any"></td>
-              <td><input type="number" class="ebitda" value="1250" step="any"></td></tr>
-            <tr><th>EBIT</th>
-              <td><input type="number" class="ebit" value="850" step="any"></td>
-              <td><input type="number" class="ebit" value="920" step="any"></td>
-              <td><input type="number" class="ebit" value="1000" step="any"></td></tr>
-            <tr><th>Capex</th>
-              <td><input type="number" class="capex" value="660" step="any"></td>
-              <td><input type="number" class="capex" value="710" step="any"></td>
-              <td><input type="number" class="capex" value="770" step="any"></td></tr>
-            <tr><th>Change in WC</th>
-              <td><input type="number" class="wc" value="110" step="any"></td>
-              <td><input type="number" class="wc" value="120" step="any"></td>
-              <td><input type="number" class="wc" value="130" step="any"></td></tr>
-            <tr><th>Tax rate %</th>
-              <td><input type="number" class="tax" value="24" step="any"></td>
-              <td><input type="number" class="tax" value="25" step="any"></td>
-              <td><input type="number" class="tax" value="25" step="any"></td></tr>
-<tr><th scope="row">Total equity</th><td><input type="number" class="totalEquity" value="3200" step="any"></td><td><input type="number" class="totalEquity" value="3500" step="any"></td><td><input type="number" class="totalEquity" value="3800" step="any"></td></tr>
-<tr><th scope="row">Net debt</th><td><input type="number" class="netDebt" value="300" step="any"></td><td><input type="number" class="netDebt" value="200" step="any"></td><td><input type="number" class="netDebt" value="200" step="any"></td></tr>
-<tr class="roic-row"><th scope="row">ROIC %</th><td><input type="number" class="roicHist" step="any" readonly aria-describedby="annualRoicHint0"><label class="override"><input type="checkbox" class="roicHistManual"> Override</label><small class="roic-feedback" id="annualRoicHint0"></small></td><td><input type="number" class="roicHist" step="any" readonly aria-describedby="annualRoicHint1"><label class="override"><input type="checkbox" class="roicHistManual"> Override</label><small class="roic-feedback" id="annualRoicHint1"></small></td><td><input type="number" class="roicHist" step="any" readonly aria-describedby="annualRoicHint2"><label class="override"><input type="checkbox" class="roicHistManual"> Override</label><small class="roic-feedback" id="annualRoicHint2"></small></td></tr>          </tbody>
-        </table>
-
-      </div>
-
-    </section>
     <section class="appview" id="viewValuation" aria-labelledby="valuationTitle">
       <div class="section-head"><h2 id="valuationTitle">Valuation</h2></div>
       <p class="validation-message" id="valuationMessage" role="status" hidden></p>
@@ -515,10 +396,138 @@ table { width:100%; border-collapse:collapse }
 
     </div>
     </section>
-  </div>
-  <section id="viewLibrary" class="appview" hidden>
+    <section class="appview inputs" id="viewFinancials" aria-labelledby="financialsTitle" inert>
+      <div class="section-head"><h2 id="financialsTitle">Financials</h2></div>
+<div class="panel">
+        <div class="panel-heading"><div><p class="muted-copy">Enter amounts in the same unit, oldest year first. Change in working capital is optional.</p></div></div>
+        <table class="hist" aria-label="Three years of financial metrics">
+          <colgroup><col class="metric-column"><col span="3"></colgroup>
+          <thead>
+            <tr>
+              <td aria-hidden="true"></td>
+              <th><input type="text" id="y0" value="YEAR 1" aria-label="Year 1 label"></th>
+              <th><input type="text" id="y1" value="YEAR 2" aria-label="Year 2 label"></th>
+              <th><input type="text" id="y2" value="YEAR 3" aria-label="Year 3 label"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th>EBITDA</th>
+              <td><input type="number" class="ebitda" value="1060" step="any"></td>
+              <td><input type="number" class="ebitda" value="1150" step="any"></td>
+              <td><input type="number" class="ebitda" value="1250" step="any"></td></tr>
+            <tr><th>EBIT</th>
+              <td><input type="number" class="ebit" value="850" step="any"></td>
+              <td><input type="number" class="ebit" value="920" step="any"></td>
+              <td><input type="number" class="ebit" value="1000" step="any"></td></tr>
+            <tr><th>Capex</th>
+              <td><input type="number" class="capex" value="660" step="any"></td>
+              <td><input type="number" class="capex" value="710" step="any"></td>
+              <td><input type="number" class="capex" value="770" step="any"></td></tr>
+            <tr><th>Change in WC</th>
+              <td><input type="number" class="wc" value="110" step="any"></td>
+              <td><input type="number" class="wc" value="120" step="any"></td>
+              <td><input type="number" class="wc" value="130" step="any"></td></tr>
+            <tr><th>Tax rate %</th>
+              <td><input type="number" class="tax" value="24" step="any"></td>
+              <td><input type="number" class="tax" value="25" step="any"></td>
+              <td><input type="number" class="tax" value="25" step="any"></td></tr>
+<tr><th scope="row">Total equity</th><td><input type="number" class="totalEquity" value="3200" step="any"></td><td><input type="number" class="totalEquity" value="3500" step="any"></td><td><input type="number" class="totalEquity" value="3800" step="any"></td></tr>
+<tr><th scope="row">Net debt</th><td><input type="number" class="netDebt" value="300" step="any"></td><td><input type="number" class="netDebt" value="200" step="any"></td><td><input type="number" class="netDebt" value="200" step="any"></td></tr>
+<tr class="roic-row"><th scope="row">ROIC %</th><td><input type="number" class="roicHist" step="any" readonly aria-describedby="annualRoicHint0"><small class="roic-feedback" id="annualRoicHint0"></small></td><td><input type="number" class="roicHist" step="any" readonly aria-describedby="annualRoicHint1"><small class="roic-feedback" id="annualRoicHint1"></small></td><td><input type="number" class="roicHist" step="any" readonly aria-describedby="annualRoicHint2"><small class="roic-feedback" id="annualRoicHint2"></small></td></tr>          </tbody>
+        </table>
+        <label class="override annual-override"><input type="checkbox" id="overrideAnnual"> Override ROIC for all three years</label>
+
+      </div>
+
+    </section>
+    <section class="appview inputs" id="viewStock" aria-labelledby="stockTitle" inert>
+      <div class="section-head"><h2 id="stockTitle">Assumptions</h2></div>
+<div class="stock-grid"><div><div class="panel">
+        <p class="eyebrow">Market &amp; growth</p>
+        <div class="row-name">
+          <div class="field">
+            <label for="name">Stock name</label>
+            <input type="text" id="name" value="Example Co" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="ccy">Currency</label>
+            <input type="text" id="ccy" value="$" maxlength="3" autocomplete="off">
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="cmp">Current price (CMP)</label>
+            <input type="number" id="cmp" value="245" step="any">
+          </div>
+          <div class="field">
+            <label for="dyield">Dividend yield <span class="hint">%</span></label>
+            <input type="number" id="dyield" value="1.0" step="any">
+          </div>
+        </div>
+        <div class="row3">
+          <div class="field">
+            <label for="epsCur">EPS — current yr</label>
+            <input type="number" id="epsCur" value="10" step="any">
+          </div>
+          <div class="field">
+            <label for="epsFwd">EPS — fwd yr</label>
+            <input type="number" id="epsFwd" value="13" step="any">
+          </div>
+          <div class="field">
+            <label for="years">Yrs apart</label>
+            <input type="number" id="years" value="2" step="any">
+          </div>
+        </div>
+      </div>
+<div class="panel">
+        <p class="eyebrow">Returns &amp; hurdle</p>
+        <div class="row2 align-end">
+          <div class="field">
+            <label for="roic">Current ROIC <span class="hint">%</span></label>
+            <input type="number" id="roic" value="18" step="any" readonly aria-describedby="roicSource">
+          </div>
+          <div class="field">
+            <label for="h">Hurdle h <span class="hint">% (cost of capital)</span></label>
+            <input type="number" id="h" value="10" step="any">
+          </div>
+        </div>
+        <label class="override"><input type="checkbox" id="roicManual"> Override current ROIC</label>
+        <p class="unit-note" id="roicSource" role="status">Average of all three annual ROIC values.</p>
+      </div>
+</div><div><div class="panel">
+        <p class="eyebrow">Moat, fade &amp; exponent</p>
+        <div class="field">
+          <label for="moat">Economic moat</label>
+          <select id="moat">
+            <option value="none">None — use 3-yr ROIC trend</option>
+            <option value="nomoat">No moat</option>
+            <option value="cost" selected>Cost advantage</option>
+            <option value="intangible">Brand / intangibles / licences</option>
+            <option value="switching">Switching costs</option>
+            <option value="scale">Efficient scale</option>
+            <option value="network">Network effect</option>
+          </select>
+        </div>
+        <div class="row2 align-end">
+          <div class="field">
+            <label for="Tused">Fade period T <span class="hint">yrs to hurdle</span></label>
+            <input type="number" id="Tused" value="7" step="1" min="1">
+          </div>
+          <div class="field">
+            <label>Suggested T <span class="hint">· moat or trend</span></label>
+            <div class="readout" id="TsuggVal">—</div>
+          </div>
+        </div>
+        <button class="reset" id="resetT" type="button">reset T to suggested</button>
+        <div class="ksugg" style="margin-top:12px"><div class="lab">Exponent α</div><div class="val" id="expoVal">—</div></div>
+
+      </div>
+    </div></div>
+      <div class="section-next"><button class="btn" id="seeValuation" type="button" data-go="valuation" disabled>See valuation</button></div>
+    </section>
+  <section id="viewLibrary" class="appview" inert>
     <div class="section-head">
-      <div><h2>Stock library</h2><p>Search, compare, open and manage all your saved valuations.</p></div>
+      <h2>Stock library</h2>
       <button class="btn" id="libNew" type="button">+ New stock</button>
     </div>
     <div class="libstats">
@@ -546,7 +555,7 @@ table { width:100%; border-collapse:collapse }
     </div>
   </section>
 
-  <section id="viewCloud" class="appview" hidden>
+  <section id="viewCloud" class="appview" inert>
     <div class="section-head"><div><h2>Account</h2><p>Sign in or create a new account. New users get a pre-existing library of 50 stocks.</p></div></div>
     <div class="panel account-panel">
       <p class="eyebrow">Supabase account</p>
@@ -572,7 +581,7 @@ table { width:100%; border-collapse:collapse }
           <p><b>Fair value</b> is the price at the midpoint of the fair band (qPEG 1.0–1.25) on the dividend-inclusive (PEGY) basis. Everything is a screening lens on the numbers you enter, not investment advice. Cyclical businesses need their inputs normalised to mid-cycle first, and three years is a thin basis for estimating a long moat.</p>
         </div>
       </details>
-      <details class="about"><summary>ROIC &amp; reinvestment formulas</summary><div class="body"><p>Annual ROIC = EBIT × (1 − tax rate ÷ 100) ÷ (total equity + net debt) × 100. Net debt may be negative. Invested capital must be positive.</p><p>Use Override to enter an annual ROIC directly when capital data is unavailable. Current ROIC uses the average of all three years, with its own override in Assumptions.</p><p>Reinvestment rate = (capex + ΔWC + EBIT − EBITDA) ÷ (EBIT × (1 − tax rate ÷ 100)), averaged over the three years. Change in working capital is optional and defaults to zero.</p></div></details>
+      <details class="about"><summary>ROIC &amp; reinvestment formulas</summary><div class="body"><p>Annual ROIC = EBIT × (1 − tax rate ÷ 100) ÷ (total equity + net debt) × 100. Net debt may be negative. Invested capital must be positive.</p><p>Use the common override to enter all three annual returns directly when capital data is unavailable. Current ROIC uses the average of all three years, with its own override in Assumptions.</p><p>Reinvestment rate = (capex + ΔWC + EBIT − EBITDA) ÷ (EBIT × (1 − tax rate ÷ 100)), averaged over the three years. Change in working capital is optional and defaults to zero.</p></div></details>
       <details class="about"><summary>Choosing a fade period</summary><div class="body"><p>Excess returns fade linearly to the hurdle over T years. The selected moat sets the suggested T. With None selected, the suggestion uses the three-year ROIC trend. You can edit T and reset it to the suggestion.</p></div></details>
       <details class="about diagnostics"><summary>How is α derived?</summary><div class="body">
         <table class="mtable">
@@ -626,6 +635,7 @@ table { width:100%; border-collapse:collapse }
     });
   }
 
+  var annualModes=['auto','auto','auto'];
   var TEXT_IDS=['name','ccy','y0','y1','y2','moat'];
   var NUM_IDS=['cmp','dyield','epsCur','epsFwd','years','roic','h','Tused'];
   var ARR_CLS=['ebitda','ebit','capex','wc','roicHist','tax','totalEquity','netDebt'];
@@ -647,6 +657,9 @@ table { width:100%; border-collapse:collapse }
     return {history:history,current:current};
   }
   function syncRoic(){
+    var manualYears=annualModes.filter(function(mode){return mode==='manual';}).length;
+    $('overrideAnnual').checked=manualYears===3;
+    $('overrideAnnual').indeterminate=manualYears>0 && manualYears<3;
     var data=gather(), resolved=resolveRoic(data);
     Array.prototype.forEach.call(document.querySelectorAll('.roicHist'),function(input,i){
       var manual=data.roicHistModes[i]==='manual';
@@ -662,8 +675,6 @@ table { width:100%; border-collapse:collapse }
       document.querySelectorAll('table.hist tbody tr').forEach(function(row){
         var input=row.cells[i+1].querySelector('input[type="number"]');
         input.setAttribute('aria-label',row.cells[0].childNodes[0].textContent+' · '+label);
-        var override=row.cells[i+1].querySelector('input[type="checkbox"]');
-        if(override) override.setAttribute('aria-label','Override ROIC · '+label);
       });
     });
   }
@@ -826,7 +837,7 @@ table { width:100%; border-collapse:collapse }
     var delta = (r.cmp/r.avgFair-1)*100;
     var over = delta>=0;
     $('rDelta').textContent = (over?'+':'')+fmt(delta,1)+'%';
-    $('rDelta').style.color = over ? 'var(--bad)' : 'var(--good)';
+    $('rDelta').style.color = over ? '#ffae99' : '#81e2ba';
 
     $('rPE').textContent = fmt(r.pe,1)+'×';
     $('rG').textContent = pct(r.gp);
@@ -930,7 +941,7 @@ table { width:100%; border-collapse:collapse }
     TEXT_IDS.concat(NUM_IDS).forEach(function(id){ o[id]=$(id).value; });
     ARR_CLS.forEach(function(c){ o[c]=Array.prototype.map.call(document.querySelectorAll('.'+c),function(e){return e.value;}); });
     o.roicMode=$('roicManual').checked?'manual':'auto';
-    o.roicHistModes=Array.prototype.map.call(document.querySelectorAll('.roicHistManual'),function(input){return input.checked?'manual':'auto';});
+    o.roicHistModes=annualModes.slice();
     var resolved=resolveRoic(o);
     o.roicHistModes.forEach(function(mode,i){if(mode==='auto')o.roicHist[i]=isFinite(resolved.history[i])?String(resolved.history[i]):'';});
     if(o.roicMode==='auto')o.roic=isFinite(resolved.current)?String(resolved.current):'';
@@ -939,7 +950,7 @@ table { width:100%; border-collapse:collapse }
   function apply(o){
     o=cleanData(o);
     $('roicManual').checked=o.roicMode==='manual';
-    document.querySelectorAll('.roicHistManual').forEach(function(input,i){input.checked=o.roicHistModes[i]==='manual';});
+    annualModes=o.roicHistModes.slice();
     TEXT_IDS.concat(NUM_IDS).forEach(function(id){ if(o[id]!==undefined) $(id).value=o[id]; });
     ARR_CLS.forEach(function(c){
       if(o[c]){ var els=document.querySelectorAll('.'+c); o[c].forEach(function(v,i){ if(els[i]) els[i].value=v; }); }
@@ -949,6 +960,14 @@ table { width:100%; border-collapse:collapse }
   }
 
   // ---------- wire up ----------
+  $('overrideAnnual').addEventListener('input',function(){
+    if(this.checked){
+      // Copy the unrounded effective returns before releasing the three inputs for editing.
+      var values=gather().roicHist;
+      document.querySelectorAll('.roicHist').forEach(function(input,i){input.value=values[i];});
+    }
+    annualModes.fill(this.checked?'manual':'auto');
+  });
   document.addEventListener('input', function(e){
     if(e.target && e.target.closest('.inputs')) render();
   });
@@ -964,7 +983,7 @@ table { width:100%; border-collapse:collapse }
     ['name','cmp','dyield','epsCur','epsFwd','roic','h'].forEach(function(id){ $(id).value=''; });
     Array.prototype.forEach.call(document.querySelectorAll('table.hist tbody input'), function(el){ el.value=''; });
     $('roicManual').checked=false;
-    document.querySelectorAll('.roicHistManual').forEach(function(input){input.checked=false;});
+    annualModes.fill('auto');
     $('years').value='2';
     $('moat').value='none';
     $('Tused').value='7';
@@ -1053,18 +1072,26 @@ table { width:100%; border-collapse:collapse }
     if(openingStock) return;
     stockSession++;activeId=null;lastSavedData=null;refreshSaveMessage();
   }
+  var pager=$('mainContent');
+  var tabs=Array.from(document.querySelectorAll('.app-tab'));
   function switchView(view){
-    var views={stock:'viewStock',financials:'viewFinancials',valuation:'viewValuation',library:'viewLibrary',cloud:'viewCloud'};
-    Object.keys(views).forEach(function(v){$(views[v]).hidden=v!==view;});
-    $('viewValuer').hidden=view==='library'||view==='cloud';
-    document.querySelectorAll('[data-view]').forEach(function(el){
-      var active=el.getAttribute('data-view')===view;
-      el.classList.toggle('active',active);el.setAttribute('aria-current',active?'page':'false');
+    var tab=tabs.find(function(button){return button.dataset.view===view;});
+    var page=$(tab.getAttribute('aria-controls'));
+    pager.scrollTo({left:page.offsetLeft,behavior:'instant'});
+    page.scrollTop=0;
+    activateView(tab);
+  }
+  function activateView(selected){
+    tabs.forEach(function(tab){
+      var active=tab===selected;
+      $(tab.getAttribute('aria-controls')).inert=!active;
+      tab.classList.toggle('active',active);
+      tab.setAttribute('aria-current',active?'page':'false');
     });
+    var view=selected.dataset.view;
     if(view==='library') renderLibrary();
     $('quickFind').value='';$('quickResults').hidden=true;
     document.querySelectorAll('.file-menu[open], .tool-menu[open]').forEach(function(menu){menu.open=false;});
-    window.scrollTo({top:0,behavior:'instant'});
   }
   function setLibraryMode(mode){
     if(mode==='cloud' && !cloudSession){notifyCloud('Sign in first to use the cloud library.','error');switchView('cloud');return;}
@@ -1079,7 +1106,6 @@ table { width:100%; border-collapse:collapse }
     openingStock=true;try{apply(cleanData(record.payload));}finally{openingStock=false;}
     stockSession++;activeId=record.id;lastSavedData=JSON.stringify(gather());
     refreshSaveMessage();switchView('valuation');
-    window.scrollTo({top:0,behavior:'smooth'});
   }
   function openById(id){var record=currentRecords().find(function(r){return r.id===id;});if(record)openRecord(record);}
   function newStock(){
@@ -1088,7 +1114,7 @@ table { width:100%; border-collapse:collapse }
     ['name','cmp','dyield','epsCur','epsFwd','roic','h'].forEach(function(id){$(id).value='';});
     Array.prototype.forEach.call(document.querySelectorAll('table.hist tbody input'),function(el){el.value='';});
     $('roicManual').checked=false;
-    document.querySelectorAll('.roicHistManual').forEach(function(input){input.checked=false;});
+    annualModes.fill('auto');
     $('years').value='2';$('moat').value='none';$('Tused').value='7';render();refreshSaveMessage();switchView('stock');$('name').focus();
   }
   async function saveStock(){
@@ -1356,27 +1382,11 @@ table { width:100%; border-collapse:collapse }
     if(this.open) $('quickFind').focus();
   });
 
-  // One-finger swipes move to adjacent pages. Leave form editing, zoom and vertical scrolling native.
-  var swipeStart=null;
-  var main=$('mainContent');
-  main.addEventListener('touchstart',function(event){
-    swipeStart=null;
-    if(event.touches.length!==1 || event.target.closest('input,select,button,summary,a,label,.popover')) return;
-    var table=event.target.closest('.tablewrap');
-    if(table && table.scrollWidth>table.clientWidth) return;
-    var touch=event.touches[0];
-    swipeStart={x:touch.clientX,y:touch.clientY};
-  },{passive:true});
-  main.addEventListener('touchcancel',function(){swipeStart=null;},{passive:true});
-  main.addEventListener('touchend',function(event){
-    if(!swipeStart) return;
-    var touch=event.changedTouches[0];
-    var dx=touch.clientX-swipeStart.x, dy=touch.clientY-swipeStart.y;
-    swipeStart=null;
-    if(event.touches.length || Math.abs(dx)<55 || Math.abs(dx)<1.6*Math.abs(dy)) return;
-    var active=document.querySelector('.app-tab.active');
-    var next=dx<0?active.nextElementSibling:active.previousElementSibling;
-    if(next) switchView(next.dataset.view);
+  // The browser tracks the drag, velocity and snap-back. Reflect the nearest page in navigation.
+  pager.addEventListener('scroll',function(){
+    var index=Math.round(pager.scrollLeft/pager.clientWidth);
+    var tab=tabs[index];
+    if(tab && !tab.classList.contains('active')) activateView(tab);
   },{passive:true});
   $('quickBrowse').addEventListener('click',function(){switchView('library');});
   $('quickFind').addEventListener('input',renderQuickResults);
