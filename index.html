@@ -8,57 +8,52 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --paper:#f4f4ed; --surface:#fff; --surface-2:#f7f8f3;
-  --ink:#172e29; --muted:#576b63; --faint:#65796f; --line:#dce3da;
-  --accent:#1b5945; --accent-2:#246b50;
-  --z-under:#196b50; --z-buy:#547a27; --z-fair:#91631c; --z-exp:#b34e36;
-  --good:#196b50; --bad:#b34e36;
-  --disp:'Space Grotesk',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace; --r:16px;
-}
+:root{
+    --paper:#EAEEF2; --surface:#FFFFFF; --surface-2:#F6F8FA;
+    --ink:#10202E; --muted:#5E6B7A; --faint:#8A95A2; --line:#DBE1E8;
+    --accent:#16365F; --accent-2:#2C6CC4;
+    --z-under:#0E7C5A; --z-buy:#5DA24E; --z-fair:#D29A36; --z-exp:#C24E38;
+    --good:#0E7C5A; --bad:#C24E38;
+    --disp:'Space Grotesk',system-ui,-apple-system,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',monospace;
+    --r:6px;
+  }
 * { box-sizing:border-box }
 [hidden] { display:none!important }
-html { -webkit-text-size-adjust:100%; scroll-padding-top:20px }
+html { -webkit-text-size-adjust:100%; scroll-padding-top:20px; overscroll-behavior-x:none }
 body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 var(--disp) }
 button,input,select { font:inherit }
 button,summary,a { -webkit-tap-highlight-color:transparent }
 button,summary { cursor:pointer; touch-action:manipulation }
-button:disabled { opacity:.5; cursor:wait }
-:focus-visible { outline:3px solid #c17b38; outline-offset:3px }
+button:disabled { opacity:.48; cursor:not-allowed }
+:focus-visible { outline:3px solid var(--accent-2); outline-offset:3px }
 .wrap { max-width:1160px; margin:auto; padding:0 32px 32px }
 .mast { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:26px 0 }
 .brand-heading { margin:0 }
 .brand { display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); font-weight:700; font-size:26px; letter-spacing:-1px }
-.brand-mark { display:grid; place-items:center; width:36px; height:36px; background:var(--accent); color:#fff; border-radius:12px; font-size:29px; line-height:1 }
-.brand-description { border-left:1px solid #cbd6c9; margin-left:6px; padding-left:16px; font-size:12px; color:var(--muted); font-weight:500; letter-spacing:0 }
-.modechip { font:500 10px var(--mono); letter-spacing:.04em; border:1px solid #cbd6c9; border-radius:30px; padding:7px 10px; color:var(--accent); white-space:nowrap }
-.modechip::before { content:''; display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent); margin-right:6px }
-.app-tabs { display:flex; gap:6px; border-bottom:1px solid #cbd6c9; margin-bottom:28px }
+.brand-description { border-left:1px solid var(--line); margin-left:6px; padding-left:16px; font-size:12px; color:var(--muted); font-weight:500; letter-spacing:0 }
+.modechip { font:500 10px var(--mono); letter-spacing:.04em; border:1px solid var(--line); border-radius:30px; padding:7px 10px; color:var(--accent); white-space:nowrap }
+
+.app-tabs { display:flex; gap:6px; border-bottom:1px solid var(--line); margin-bottom:28px }
 .app-tab { display:flex; align-items:center; justify-content:center; gap:8px; padding:14px 20px; color:var(--muted); border:0; border-bottom:3px solid transparent; background:transparent; font-size:14px; font-weight:500 }
-.app-tab:hover { color:var(--accent); background:#e9eee4 }
+.app-tab:hover { color:var(--accent); background:#e5edf7 }
 .app-tab.active { color:var(--accent); border-bottom-color:var(--accent); font-weight:700 }
 .nav-icon { font-size:20px; line-height:1 }
 .nav-count { font:10px var(--mono); padding-left:4px }
-.workspace-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 22px; background:#e7eddf; border:1px solid #d5dfcc; border-radius:var(--r); margin-bottom:30px }
 .context-label { display:block; font:500 10px var(--mono); text-transform:uppercase; letter-spacing:.1em; color:var(--muted) }
-.workspace-stock { min-width:0 }
-.workspace-stock strong { display:block; font-size:18px; overflow-wrap:anywhere; margin-top:3px }
 .save-message { color:var(--muted); font-size:11px; margin:4px 0 0 }
-.save-message.dirty { color:#8f4b24 }
-.workspace-actions { display:flex; gap:8px; align-items:center; flex-shrink:0 }
 .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; border:1px solid var(--accent); border-radius:9px; background:var(--accent); color:#fff; font-size:13px; font-weight:600; padding:12px 17px; min-height:44px; text-decoration:none }
-.btn:hover { background:#134633 }
-.btn.ghost { background:transparent; color:var(--accent); border-color:#c4d2c2 }
-.btn.ghost:hover { background:#eaf0e5 }
+.btn:hover { background:#102c4e }
+.btn.ghost { background:transparent; color:var(--accent); border-color:var(--line) }
+.btn.ghost:hover { background:#eaf0f8 }
 .file-menu { position:relative }
-.file-menu summary { list-style:none; font-size:16px; letter-spacing:2px; padding:10px; border:1px solid #bfcebb; border-radius:9px; min-width:44px; min-height:44px; text-align:center }
+.file-menu summary { list-style:none; font-size:16px; letter-spacing:2px; padding:10px; border:1px solid var(--line); border-radius:9px; min-width:44px; min-height:44px; text-align:center }
 summary::-webkit-details-marker { display:none }
-.file-actions { position:absolute; z-index:20; right:0; top:50px; width:210px; padding:8px; background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:0 12px 32px #172e2920 }
+.file-actions { position:absolute; z-index:20; right:0; top:50px; width:210px; padding:8px; background:#fff; border:1px solid var(--line); border-radius:12px; box-shadow:0 12px 32px #10202e20 }
 .file-actions .btn { display:flex; width:100%; border:0; justify-content:flex-start }
 .section-head { display:flex; justify-content:space-between; align-items:center; gap:18px; margin-bottom:24px }
-.kicker { text-transform:uppercase; letter-spacing:.13em; font:500 10px var(--mono); color:var(--accent); margin:0 0 9px }
 h2 { font-size:32px; font-weight:500; letter-spacing:-1.3px; margin:0; line-height:1.2 }
-.section-head p:not(.kicker) { color:var(--muted); font-size:13px; margin:9px 0 0; max-width:58ch }
+.section-head p { color:var(--muted); font-size:13px; margin:9px 0 0; max-width:58ch }
 h3 { font-weight:500; font-size:18px; margin:0 }
 .stock-grid { display:grid; grid-template-columns:1.05fr 1fr; gap:22px; align-items:start }
 .panel { background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:25px }
@@ -69,8 +64,8 @@ h3 { font-weight:500; font-size:18px; margin:0 }
 .field label { display:block; color:var(--muted); font-size:12px; margin-bottom:7px }
 .hint { color:var(--faint); font-size:11px }
 input[type=text],input[type=number],input[type=password],select { width:100%; min-height:46px; background:var(--surface-2); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px 12px; font:400 14px var(--mono) }
-input:focus,select:focus { background:white; outline:2px solid #67977b; outline-offset:1px }
-input[readonly] { background:#edf3e6; border-color:#d6e2cb; color:var(--accent); font-weight:500 }
+input:focus,select:focus { background:white; outline:2px solid var(--accent-2); outline-offset:1px }
+input[readonly] { background:#edf3fa; border-color:#ccdaea; color:var(--accent); font-weight:500 }
 input[type=number] { -moz-appearance:textfield; appearance:textfield }
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0 }
 input[type=checkbox] { accent-color:var(--accent); width:17px; height:17px; margin:0; flex-shrink:0 }
@@ -83,17 +78,14 @@ input[type=checkbox] { accent-color:var(--accent); width:17px; height:17px; marg
 .override { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:11px; min-height:36px; width:fit-content; cursor:pointer }
 .unit-note { font-size:11px; color:var(--muted); line-height:1.65; margin:8px 0 0 }
 .reset { display:block; border:0; background:transparent; color:var(--accent); text-decoration:underline; padding:8px 0; font-size:11px; min-height:36px }
-.ksugg { border-radius:10px; padding:14px 16px; background:#edf3e6; display:flex; align-items:center; justify-content:space-between; gap:10px }
+.ksugg { border-radius:10px; padding:14px 16px; background:#edf3fa; display:flex; align-items:center; justify-content:space-between; gap:10px }
 .ksugg .lab { font-size:12px; color:var(--muted) }
 .ksugg .val { font:500 22px var(--mono) }
 .model-note { padding:24px 12px }
 .model-note p { font:400 20px var(--mono); margin:9px 0 }
 .muted-copy { font-size:12px; color:var(--muted); margin:7px 0 }
-.library-launch { border-bottom:1px solid var(--line); margin-bottom:22px; font-size:12px; color:var(--muted) }
-.library-launch summary { padding:0 0 12px; list-style:none }
-.library-launch summary::after { content:' +'; color:var(--accent) }
 .search-content { padding-bottom:16px }
-.search-content > label { display:none }
+.search-content > label { display:block; font-size:13px; font-weight:600; margin-bottom:8px }
 .launchrow { display:flex; gap:8px }
 .launchrow input { flex:1; min-width:0 }
 .quick-results { margin-top:8px; background:white; border:1px solid var(--line); border-radius:8px; overflow:hidden }
@@ -101,48 +93,47 @@ input[type=checkbox] { accent-color:var(--accent); width:17px; height:17px; marg
 .quick-results .small { font:10px var(--mono); color:var(--muted) }
 .section-next { display:flex; justify-content:flex-end; gap:10px; margin-top:22px }
 .panel-heading { margin-bottom:22px }
-.year-tabs { display:none }
 table { width:100%; border-collapse:collapse }
 .hist { table-layout:fixed }
 .hist th { text-align:left; font-size:13px; font-weight:500; padding:10px 12px 10px 0; color:var(--muted); width:28% }
 .hist th .sub { display:block; font-size:10px; margin-top:4px }
-.hist thead th { width:24%; font:10px var(--mono); color:var(--faint); padding-bottom:18px }
-.hist thead th:first-child { width:28% }
+.hist thead th { font:10px var(--mono); color:var(--faint); padding-bottom:18px }
+.hist .metric-column { width:28% }
 .hist thead input { background:white; font-size:12px; text-align:center; font-weight:500 }
 .hist td { padding:7px 0 7px 14px; vertical-align:top }
 .hist td input[type=number] { text-align:right }
-.hist tbody tr { border-top:1px solid #edf0e9 }
+.hist tbody tr { border-top:1px solid var(--line) }
 .hist td .override { margin:4px 0 0; justify-content:flex-end; width:100% }
 .roic-feedback { display:block; font:10px/1.5 var(--disp); color:var(--muted); text-align:right }
 .hist .roic-row th,.hist .roic-row td { padding-top:18px }
 .valuation-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start }
 .valuation-grid > .panel,.valuation-grid > .about { margin:0 }
-#resultsPanel { grid-column:1/-1; background:var(--ink); color:#f6f7ed; padding:30px; border:0 }
-#resultsPanel .eyebrow { font:10px var(--mono); text-transform:uppercase; letter-spacing:.12em; color:#b5caba }
+#resultsPanel { grid-column:1/-1; background:var(--surface); color:var(--ink); padding:25px 30px; border-top:3px solid var(--accent) }
+#resultsPanel .eyebrow { font:10px var(--mono); text-transform:uppercase; letter-spacing:.12em; color:var(--muted) }
 .verdict-top { display:flex; justify-content:space-between; align-items:center; gap:18px }
 .stockname { font-size:27px; font-weight:500; line-height:1.3; letter-spacing:-.8px; overflow-wrap:anywhere }
-.stockname .cmp { display:block; font:11px var(--mono); color:#b5caba; margin-top:7px; letter-spacing:0 }
-.zonechip { font:500 12px var(--mono); padding:8px 13px; border-radius:6px; color:#fff; white-space:nowrap }
+.stockname .cmp { display:block; font:11px var(--mono); color:var(--muted); margin-top:7px; letter-spacing:0 }
+.zonechip { font:600 12px var(--mono); padding:8px 13px; border-radius:6px; color:#fff; white-space:nowrap }
 .gauge { position:relative; margin:64px 10px 0 }
 .gauge-track { display:flex; height:8px; border-radius:6px; overflow:hidden }
-.seg-under { background:#83b78a }.seg-buy { background:#b8c888 }.seg-fair { background:#e1b45f }.seg-exp { background:#c97b5f }
+.seg-under { background:var(--z-under) }.seg-buy { background:var(--z-buy) }.seg-fair { background:var(--z-fair) }.seg-exp { background:var(--z-exp) }
 .gauge-marker { position:absolute; top:-8px; transform:translateX(-50%); transition:left .2s }
-.gauge-marker .pin { width:2px; height:24px; background:white }
-.gauge-marker .dot { width:8px; height:8px; background:white; border-radius:50%; position:absolute; top:-2px; left:50%; transform:translateX(-50%) }
-.gauge-marker .qlab { position:absolute; top:-32px; left:50%; transform:translateX(-50%); white-space:nowrap; font:500 14px var(--mono); color:#d5e7bb }
-.gauge-scale { height:17px; position:relative; font:10px var(--mono); color:#b5caba; margin-top:12px }
+.gauge-marker .pin { width:2px; height:24px; background:var(--ink) }
+.gauge-marker .dot { width:8px; height:8px; background:var(--ink); border-radius:50%; position:absolute; top:-2px; left:50%; transform:translateX(-50%) }
+.gauge-marker .qlab { position:absolute; top:-32px; left:50%; transform:translateX(-50%); white-space:nowrap; font:500 14px var(--mono); color:var(--accent) }
+.gauge-scale { height:17px; position:relative; font:10px var(--mono); color:var(--muted); margin-top:12px }
 .gauge-scale span { position:absolute; transform:translateX(-50%) }
 .gauge-scale span:first-child { transform:none }.gauge-scale span:last-child { transform:translateX(-100%) }
-.gauge-legend { display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:15px; color:#c2d2c6; font-size:10px }
+.gauge-legend { display:flex; flex-wrap:wrap; gap:10px 18px; margin-top:15px; color:var(--muted); font-size:10px }
 .gauge-legend span { display:inline-flex; align-items:center; gap:6px }
 .gauge-legend i { width:6px; height:6px; border-radius:50% }
-#resultsPanel .gauge > p { color:#b5caba!important; font-size:10px!important }
-#resultsPanel .gauge > p b { color:#c2d2c6!important }
-.fv-callout { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; border-top:1px solid #40574e; margin-top:25px; padding-top:24px }
-.fv-callout .lab { font-size:11px; color:#b5caba; margin-bottom:7px }
+#resultsPanel .gauge > p { color:var(--muted)!important; font-size:10px!important }
+#resultsPanel .gauge > p b { color:var(--muted)!important }
+.fv-callout { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; border-top:1px solid var(--line); margin-top:25px; padding-top:24px }
+.fv-callout .lab { font-size:11px; color:var(--muted); margin-bottom:7px }
 .fv-callout .big,.fv-callout .delta { font:400 30px var(--mono); letter-spacing:-1px }
-#rDelta { background:#f6f7ed; border-radius:6px; padding:0 6px; width:fit-content }
-.mtable td { border-bottom:1px solid #e8ede4; padding:12px 0; vertical-align:top; font-size:13px }
+
+.mtable td { border-bottom:1px solid var(--line); padding:12px 0; vertical-align:top; font-size:13px }
 .mtable tr:last-child td { border-bottom:0 }
 .mtable .k { color:var(--muted) }.mtable .v { text-align:right; font:500 13px var(--mono); padding-left:14px }
 .mtable .sub { display:block; font-size:10px; color:var(--faint); margin-top:4px }.mtable .em .v { color:var(--accent) }
@@ -151,7 +142,7 @@ table { width:100%; border-collapse:collapse }
 .bands td:last-child,.bands th:last-child { text-align:right }
 .bands .zname { display:inline-flex; align-items:center; gap:7px; font:12px var(--disp) }
 .zname i { width:6px; height:6px; border-radius:50%; flex-shrink:0 }
-.bands .active { background:#f0f5e9 }.bands .active .zname { font-weight:700 }
+.bands .active { background:#edf3fa }.bands .active .zname { font-weight:700 }
 .about { border:1px solid var(--line); border-radius:var(--r); background:white; margin-top:20px }
 .about summary { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:18px 22px; list-style:none; font-size:13px; font-weight:500 }
 .about summary::after { content:'+'; color:var(--accent); font-size:19px }
@@ -161,7 +152,7 @@ table { width:100%; border-collapse:collapse }
 .notes { margin-top:16px; border-top:1px solid var(--line); padding-top:14px }
 .validation-message { border:1px solid #d8b891; background:#fff5e7; color:#7b4824; padding:14px 18px; border-radius:10px; font-size:13px }
 .libstats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:24px }
-.stat { border-bottom:2px solid #cad6c0; padding:14px 12px; background:#e9eedf; border-radius:10px 10px 0 0 }
+.stat { border-bottom:2px solid #c6d6e8; padding:14px 12px; background:var(--surface); border-radius:10px 10px 0 0 }
 .stat .k { font-size:11px; color:var(--muted) }.stat .v { font:400 30px var(--mono); margin-top:10px }
 .library-controls { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:14px; margin-bottom:20px }.library-controls .field { margin:0 }
 .tablewrap { overflow:auto; background:white; border:1px solid var(--line); border-radius:14px }
@@ -174,32 +165,73 @@ table { width:100%; border-collapse:collapse }
 .empty-row { text-align:center!important; color:var(--muted); padding:40px 20px!important; font-family:var(--disp)!important; white-space:normal!important }
 .libtools { padding:24px; margin-top:24px; border:1px solid var(--line); border-radius:var(--r); background:white }
 .actions,.setup-buttons { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px }
-.account-panel { max-width:560px }.cloud-auth .field { margin-bottom:18px }
+.account-panel,.model-reference { max-width:760px }.cloud-auth .field { margin-bottom:18px }
 .cloud-state { font-size:12px; color:var(--muted); overflow-wrap:anywhere; margin-top:24px }.cloud-state.error { color:var(--bad) }.cloud-state.success { color:var(--good) }
 .filein,.printonly { display:none }
-.foot { display:flex; justify-content:space-between; gap:15px; margin-top:48px; border-top:1px solid #cbd6c9; padding-top:20px; font-size:10px; color:var(--muted) }
+.foot { display:flex; justify-content:space-between; gap:15px; margin-top:48px; border-top:1px solid var(--line); padding-top:20px; font-size:10px; color:var(--muted) }
+
+.wordmark { font-size:30px; line-height:1; letter-spacing:-1.6px }
+.wordmark b { color:var(--accent-2) }
+.mast-actions,.stock-control,.verdict-tools { display:flex; align-items:center; min-width:0 }
+.mast-actions { gap:10px; margin-left:auto }
+.stock-control { background:var(--surface); border:1px solid var(--line); border-radius:var(--r) }
+#saveStock { display:flex; align-items:center; gap:9px; min-height:44px; min-width:0; max-width:35vw; padding:0 12px; border:0; background:transparent; color:var(--accent); font-weight:600 }
+#workingName { overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+.save-dot { width:9px; height:9px; border-radius:50%; background:#e9ad1d; box-shadow:inset 0 0 0 1px #0002; flex-shrink:0 }
+#saveStock[data-saved="true"] .save-dot { background:var(--good) }
+.file-menu summary { border:0; border-left:1px solid var(--line); border-radius:0; color:var(--accent); min-width:36px }
+.visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+#mainContent { min-width:0; min-height:70vh }
+.verdict-heading { position:relative; display:flex; align-items:center; justify-content:space-between; margin-bottom:12px }
+.verdict-heading .eyebrow { margin:0 }
+.verdict-tools { gap:6px }
+.icon-button { display:grid; place-items:center; width:44px; height:44px; list-style:none; color:var(--accent); background:var(--surface-2); border:1px solid var(--line); border-radius:var(--r) }
+.icon-button:hover,.tool-menu[open] .icon-button { background:#e6eef9 }
+.search-icon { width:14px; height:14px; border:2px solid currentColor; border-radius:50%; position:relative; transform:translate(-1px,-1px) }
+.search-icon::after { content:''; position:absolute; width:7px; height:2px; left:9px; top:10px; border-radius:1px; background:currentColor; transform:rotate(45deg); transform-origin:left }
+.pencil-icon { font:25px/1 system-ui }
+.popover { position:absolute; top:calc(100% + 6px); right:0; z-index:12; background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:12px; color:var(--ink); box-shadow:0 6px 24px #10202e21 }
+.search-content { width:min(360px,100%); max-height:50vh; overflow-y:auto }
+.edit-options { display:grid; width:180px; padding:4px }
+.edit-options button { background:none; border:0; text-align:left; color:var(--accent); padding:10px; min-height:44px; font-size:13px }
+.edit-options button:hover { background:var(--surface-2) }
+@media screen and (min-width:761px) {
+  .wrap { display:grid; max-width:1440px; grid-template-columns:clamp(150px,15vw,214px) minmax(0,1fr); column-gap:clamp(18px,3vw,48px) }
+  .mast { grid-column:1/-1; margin-bottom:26px; border-bottom:1px solid var(--line) }
+  .app-tabs { position:sticky; top:22px; align-self:start; flex-direction:column; gap:5px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r); padding:7px; margin:0 }
+  .app-tab { justify-content:flex-start; border:0; border-radius:4px; padding:11px 12px }
+  .app-tab.active { background:var(--accent); color:#fff }
+  .foot { grid-column:2 }
+}
+@media screen and (min-width:761px) and (max-width:980px) {
+  .wrap { padding-inline:18px }
+  .stock-grid,.valuation-grid { grid-template-columns:1fr }
+}
 @media (max-width:760px) {
+  .mast { gap:8px }
+  .mast-actions { gap:6px }
+  #saveStock { max-width:40vw; padding:0 8px; gap:5px; font-size:12px }
+  .file-menu summary { padding-inline:6px; min-width:30px }
+  #mainContent { min-height:calc(100svh - 160px); touch-action:pan-y pinch-zoom }
+  .hist .metric-column { width:26% }
+
   .wrap { padding:0 18px calc(105px + env(safe-area-inset-bottom)) }
-  .mast { padding:19px 0 23px }.brand { font-size:23px }.brand-description { display:none }.brand-mark { width:32px; height:32px; font-size:25px }
-  .app-tabs { position:fixed; z-index:30; bottom:0; left:0; right:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; margin:0; padding:6px 6px calc(7px + env(safe-area-inset-bottom)); border:0; border-top:1px solid #d6dfd0; background:#fcfdf9f5; backdrop-filter:blur(16px) }
-  .app-tab { flex-direction:column; gap:5px; font-size:10px; padding:8px 0 5px; border:0; border-radius:9px; min-height:57px }.app-tab.active { background:#e4eedb }.nav-icon { font-size:23px }.nav-count { display:none }
-  .workspace-bar { padding:14px; gap:8px; margin-bottom:24px; align-items:flex-start }.workspace-stock strong { font-size:15px }.context-label { font-size:9px }.workspace-actions { gap:5px }.workspace-actions .btn { font-size:11px; padding:10px }
-  .workspace-stock .save-message { font-size:10px; max-width:160px }.file-menu summary { padding:10px 7px; min-width:36px }
-  h2 { font-size:27px; letter-spacing:-1px }.section-head { margin-bottom:22px; align-items:flex-start; flex-wrap:wrap }.section-head p:not(.kicker) { font-size:12px }
+  .mast { padding:19px 0 23px }.brand { font-size:23px }.brand-description { display:none }
+  .app-tabs { position:fixed; z-index:30; bottom:0; left:0; right:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; margin:0; padding:6px 6px calc(7px + env(safe-area-inset-bottom)); border:0; border-top:1px solid var(--line); background:#fffffff5; backdrop-filter:blur(16px) }
+  .app-tab { flex-direction:column; gap:5px; font-size:10px; padding:8px 0 5px; border:0; border-radius:9px; min-height:57px }.app-tab.active { background:#e6eef9 }.nav-icon { font-size:23px }.nav-count { display:none }
+  h2 { font-size:27px; letter-spacing:-1px }.section-head { margin-bottom:22px; align-items:flex-start; flex-wrap:wrap }.section-head p { font-size:12px }
   .stock-grid,.valuation-grid { display:block }.stock-grid > div + div { margin-top:20px }.panel { padding:21px 18px }.eyebrow { margin-bottom:18px }
   .model-note { padding:20px 10px 4px }.model-note p { font-size:17px }
   .row2,.row3 { gap:10px }.row-name { grid-template-columns:1fr 78px; gap:10px }.field label { font-size:11px }.hint { font-size:10px }
   input[type=text],input[type=number],input[type=password],select { font-size:16px; padding:10px; min-height:46px }
   .section-next { justify-content:space-between }.section-next .btn { font-size:12px; flex:1 }
   #viewFinancials > .panel { padding:21px 14px }.panel-heading { margin:0 4px 18px }
-  .year-tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; background:#eaf0e3; border-radius:9px; padding:4px; margin-bottom:20px }
-  .year-tab { background:transparent; border:0; border-radius:6px; min-height:42px; font:12px var(--mono); color:var(--muted) }.year-tab.active { background:white; box-shadow:0 1px 5px #172e2915; color:var(--accent); font-weight:600 }
-  .hist th { font-size:12px; width:48% }.hist thead th:first-child { width:48% }.hist thead th:not(:first-child) { width:52% }
-  .hist th .sub { font-size:10px }.hist td { padding:7px 0 7px 6px }.hist thead input { font-size:13px }
-  .hist[data-active-year="0"] tr > :nth-child(3),.hist[data-active-year="0"] tr > :nth-child(4),
-  .hist[data-active-year="1"] tr > :nth-child(2),.hist[data-active-year="1"] tr > :nth-child(4),
-  .hist[data-active-year="2"] tr > :nth-child(2),.hist[data-active-year="2"] tr > :nth-child(3) { display:none }
-  .hist .override { min-height:44px }.roic-feedback { font-size:10px }
+  .hist th { font-size:12px; padding-right:4px; overflow-wrap:anywhere }
+  .hist td { padding:5px 0 5px 4px }
+  .hist thead input { font:500 13px var(--mono); padding:4px 1px }
+  .hist td input[type=number] { padding:7px 3px }
+  .hist td .override { justify-content:center; flex-wrap:wrap; gap:3px; font-size:10px; min-height:44px }
+  .roic-feedback { font-size:10px; overflow-wrap:anywhere }
   .valuation-grid > .panel,.valuation-grid > .about { margin-top:18px }#resultsPanel { padding:24px 18px }.stockname { font-size:22px }.zonechip { font-size:10px; padding:7px 9px }
   .gauge { margin-top:56px }.gauge-legend { gap:9px 12px }.gauge-legend span { font-size:9px }.gauge-scale { font-size:9px }
   .fv-callout { gap:10px; padding-top:20px }.fv-callout .lab { font-size:9px }.fv-callout .big,.fv-callout .delta { font-size:21px; letter-spacing:-.6px }
@@ -209,14 +241,14 @@ table { width:100%; border-collapse:collapse }
   .stocktable td { padding:0; border:0; white-space:normal; text-align:left!important; min-width:0!important }.stocktable td:first-child { grid-column:1/-1; font-size:17px }.stocktable td::before { content:attr(data-label); display:block; font:10px var(--disp); color:var(--muted); margin-bottom:4px }
   .stocktable .tools { grid-column:1/-1; display:flex; justify-content:flex-end; border-top:1px solid var(--line); padding-top:12px }.stocktable .tools::before,.stocktable td:first-child::before { display:none }.stocktable .empty-row { grid-column:1/-1 }
   .libtools { padding:20px }.libtools .btn { flex:1; font-size:11px }.cloud-auth .setup-buttons .btn { flex:1 }
-  .foot { font-size:9px; margin-top:32px }.foot span { display:none }
+  .foot { font-size:9px; margin-top:32px }
 }
 @media (max-width:360px) {
-  .wrap { padding-left:12px; padding-right:12px }.workspace-bar { padding:12px 10px }.workspace-actions .btn { max-width:78px; line-height:1.3; padding:7px }.modechip { font-size:9px;padding:6px 8px }.fv-callout .big,.fv-callout .delta { font-size:18px }
+  .wrap { padding-left:12px; padding-right:12px }.modechip { font-size:9px;padding:6px 8px }.fv-callout .big,.fv-callout .delta { font-size:18px }
 }
 @media (prefers-reduced-motion:reduce) { * { scroll-behavior:auto!important; transition:none!important } }
 @media print {
-  body { background:white }.wrap { max-width:none; padding:0 }.mast,.app-tabs,.workspace-bar,#viewStock,#viewFinancials,#viewLibrary,#viewCloud,.foot,.section-head,.validation-message { display:none!important }
+  body { background:white }.wrap { max-width:none; padding:0 }.mast,.app-tabs,#viewStock,#viewFinancials,#viewLibrary,#viewCloud,.foot,.section-head,.validation-message,.verdict-tools { display:none!important }
   #viewValuer,#viewValuation { display:block!important }.valuation-grid { display:block }.panel { break-inside:avoid }.valuation-grid > * { margin-top:18px!important }#resultsPanel { print-color-adjust:exact;-webkit-print-color-adjust:exact }.gauge-marker { transition:none }
 }
 </style>
@@ -224,39 +256,38 @@ table { width:100%; border-collapse:collapse }
 <body>
 <div class="wrap">
   <header class="mast">
-    <h1 class="brand-heading"><a class="brand" href="#viewStock" aria-label="qPEG stock inputs"><span class="brand-mark">q</span>qPEG<span class="brand-description">Quality-adjusted GARP</span></a></h1>
-    <span class="modechip" id="modeLabel">LOCAL LIBRARY</span>
-  </header>
-  <nav class="app-tabs" aria-label="Main navigation">
-    <button class="app-tab active" type="button" data-view="stock" aria-controls="viewStock" aria-current="page"><span class="nav-icon" aria-hidden="true">◈</span><span>Stock</span></button>
-    <button class="app-tab" type="button" data-view="financials" aria-controls="viewFinancials" aria-current="false"><span class="nav-icon" aria-hidden="true">▤</span><span>Financials</span></button>
-    <button class="app-tab" type="button" data-view="valuation" aria-controls="viewValuation" aria-current="false"><span class="nav-icon" aria-hidden="true">◷</span><span>Valuation</span></button>
-    <button class="app-tab" type="button" data-view="library" aria-controls="viewLibrary" aria-current="false"><span class="nav-icon" aria-hidden="true">▦</span><span>Library<span id="navCount" class="nav-count"></span></span></button>
-    <button class="app-tab" type="button" data-view="cloud" aria-controls="viewCloud" aria-current="false"><span class="nav-icon" aria-hidden="true">◉</span><span>Account</span></button>
-  </nav>
-  <main id="mainContent">
-  <div id="viewValuer">
-    <div class="workspace-bar">
-      <div class="workspace-stock"><span class="context-label">Working valuation</span><strong id="workingName">Example Co</strong><p class="save-message" id="saveMessage" role="status"></p></div>
-      <div class="workspace-actions"><button class="btn" id="saveStock" type="button">Save to library</button><details class="file-menu"><summary aria-label="Stock file actions">•••</summary><div class="file-actions">
+    <h1 class="brand-heading"><a class="brand" href="#viewValuation" aria-label="qPEG valuation"><span class="wordmark"><b>q</b>PEG</span><span class="brand-description">Quality-adjusted GARP</span></a></h1>
+    <div class="mast-actions">
+      <div class="stock-control">
+        <button id="saveStock" type="button" aria-describedby="saveMessage">
+          <span class="save-dot" aria-hidden="true"></span><span id="workingName">Example Co</span>
+        </button>
+        <details class="file-menu"><summary title="Stock actions" aria-label="Stock actions"><span aria-hidden="true">▾</span></summary>
+          <div class="file-actions">
           <button class="btn ghost" id="dlReport" type="button">Download report</button>
           <button class="btn ghost" id="saveJson" type="button">Export stock</button>
           <button class="btn ghost" id="loadJsonBtn" type="button">Load stock</button>
           <button class="btn ghost" id="clearAll" type="button">Clear</button>
           <input type="file" id="loadJson" class="filein" accept="application/json">
-        </div></details></div>
-    </div>
-    <section class="appview inputs" id="viewStock" aria-labelledby="stockTitle">
-      <div class="section-head"><div><p class="kicker">Company &amp; assumptions</p><h2 id="stockTitle">Stock &amp; assumptions</h2><p>Price, growth and the quality of reinvestment.</p></div></div>
-<details class="library-launch"><summary>Find a saved stock</summary><div class="search-content">
-      <label for="quickFind">Open an existing stock</label>
-      <div class="launchrow">
-        <input type="text" id="quickFind" placeholder="Search library" autocomplete="off">
-        <button class="btn ghost" id="quickBrowse" type="button">Browse all</button>
+        </div>
+        </details>
       </div>
-      <div class="quick-results" id="quickResults" hidden></div>
-
-    </div></details><div class="stock-grid"><div><div class="panel">
+      <span class="visually-hidden" id="saveMessage" role="status">Unsaved stock.</span>
+      <span class="modechip" id="modeLabel">Offline</span>
+    </div>
+  </header>
+  <nav class="app-tabs" aria-label="Main navigation">
+    <button class="app-tab active" type="button" data-view="valuation" aria-controls="viewValuation" aria-current="page"><span class="nav-icon" aria-hidden="true">◷</span><span>Valuation</span></button>
+    <button class="app-tab" type="button" data-view="financials" aria-controls="viewFinancials" aria-current="false"><span class="nav-icon" aria-hidden="true">▤</span><span>Financials</span></button>
+    <button class="app-tab" type="button" data-view="stock" aria-controls="viewStock" aria-current="false"><span class="nav-icon" aria-hidden="true">◈</span><span>Assumptions</span></button>
+    <button class="app-tab" type="button" data-view="library" aria-controls="viewLibrary" aria-current="false"><span class="nav-icon" aria-hidden="true">▦</span><span>Library<span id="navCount" class="nav-count"></span></span></button>
+    <button class="app-tab" type="button" data-view="cloud" aria-controls="viewCloud" aria-current="false"><span class="nav-icon" aria-hidden="true">◉</span><span>Account</span></button>
+  </nav>
+  <main id="mainContent">
+  <div id="viewValuer">
+    <section class="appview inputs" id="viewStock" aria-labelledby="stockTitle" hidden>
+      <div class="section-head"><h2 id="stockTitle">Assumptions</h2></div>
+<div class="stock-grid"><div><div class="panel">
         <p class="eyebrow">Market &amp; growth</p>
         <div class="row-name">
           <div class="field">
@@ -334,20 +365,20 @@ table { width:100%; border-collapse:collapse }
         </div>
         <button class="reset" id="resetT" type="button">reset T to suggested</button>
         <div class="ksugg" style="margin-top:12px"><div class="lab">Exponent α</div><div class="val" id="expoVal">—</div></div>
-        <details class="about"><summary>Choosing a fade period</summary><div class="body"><p>Excess returns fade linearly to the hurdle over T years. The selected moat sets the suggested T. With None selected, the suggestion uses the three-year ROIC trend. You can edit T and reset it to the suggestion.</p></div></details>
+
       </div>
-    <div class="model-note"><span class="context-label">The model</span><p>qPEG = PEG × (h ÷ ROIC)<sup>α</sup></p><span class="muted-copy">The quality adjustment reflects excess returns and their durability.</span></div></div></div>
-      <div class="section-next"><button class="btn ghost" type="button" data-go="financials">Enter financials <span aria-hidden="true">→</span></button><button class="btn ghost" type="button" data-go="valuation">See valuation <span aria-hidden="true">→</span></button></div>
+    </div></div>
+      <div class="section-next"><button class="btn" id="seeValuation" type="button" data-go="valuation" disabled>See valuation</button></div>
     </section>
     <section class="appview inputs" id="viewFinancials" aria-labelledby="financialsTitle" hidden>
-      <div class="section-head"><div><p class="kicker">Capital &amp; returns</p><h2 id="financialsTitle">Annual financials</h2><p>Annual returns feed your current ROIC and the model’s fade period.</p></div></div>
+      <div class="section-head"><h2 id="financialsTitle">Financials</h2></div>
 <div class="panel">
-        <div class="panel-heading"><div><h3>Three-year financials</h3><p class="muted-copy">Use the same currency unit for all cash amounts.</p></div></div>
-        <div class="year-tabs" aria-label="Financial year"><button type="button" data-year="0" aria-pressed="false" class="year-tab">Year 1</button><button type="button" data-year="1" aria-pressed="false" class="year-tab">Year 2</button><button type="button" data-year="2" aria-pressed="true" class="year-tab active">Year 3</button></div>
-        <table class="hist" data-active-year="2">
+        <div class="panel-heading"><div><p class="muted-copy">Enter amounts in the same unit, oldest year first. Change in working capital is optional.</p></div></div>
+        <table class="hist" aria-label="Three years of financial metrics">
+          <colgroup><col class="metric-column"><col span="3"></colgroup>
           <thead>
             <tr>
-              <th scope="col">Financial metric</th>
+              <td aria-hidden="true"></td>
               <th><input type="text" id="y0" value="YEAR 1" aria-label="Year 1 label"></th>
               <th><input type="text" id="y1" value="YEAR 2" aria-label="Year 2 label"></th>
               <th><input type="text" id="y2" value="YEAR 3" aria-label="Year 3 label"></th>
@@ -376,21 +407,40 @@ table { width:100%; border-collapse:collapse }
               <td><input type="number" class="tax" value="25" step="any"></td></tr>
 <tr><th scope="row">Total equity</th><td><input type="number" class="totalEquity" value="3200" step="any"></td><td><input type="number" class="totalEquity" value="3500" step="any"></td><td><input type="number" class="totalEquity" value="3800" step="any"></td></tr>
 <tr><th scope="row">Net debt</th><td><input type="number" class="netDebt" value="300" step="any"></td><td><input type="number" class="netDebt" value="200" step="any"></td><td><input type="number" class="netDebt" value="200" step="any"></td></tr>
-<tr class="roic-row"><th scope="row">ROIC %<span class="sub">After-tax return on capital</span></th><td><input type="number" class="roicHist" step="any" readonly aria-describedby="annualRoicHint0"><label class="override"><input type="checkbox" class="roicHistManual"> Override</label><small class="roic-feedback" id="annualRoicHint0"></small></td><td><input type="number" class="roicHist" step="any" readonly aria-describedby="annualRoicHint1"><label class="override"><input type="checkbox" class="roicHistManual"> Override</label><small class="roic-feedback" id="annualRoicHint1"></small></td><td><input type="number" class="roicHist" step="any" readonly aria-describedby="annualRoicHint2"><label class="override"><input type="checkbox" class="roicHistManual"> Override</label><small class="roic-feedback" id="annualRoicHint2"></small></td></tr>          </tbody>
+<tr class="roic-row"><th scope="row">ROIC %</th><td><input type="number" class="roicHist" step="any" readonly aria-describedby="annualRoicHint0"><label class="override"><input type="checkbox" class="roicHistManual"> Override</label><small class="roic-feedback" id="annualRoicHint0"></small></td><td><input type="number" class="roicHist" step="any" readonly aria-describedby="annualRoicHint1"><label class="override"><input type="checkbox" class="roicHistManual"> Override</label><small class="roic-feedback" id="annualRoicHint1"></small></td><td><input type="number" class="roicHist" step="any" readonly aria-describedby="annualRoicHint2"><label class="override"><input type="checkbox" class="roicHistManual"> Override</label><small class="roic-feedback" id="annualRoicHint2"></small></td></tr>          </tbody>
         </table>
-        <details class="about"><summary>ROIC &amp; reinvestment formulas</summary><div class="body"><p>Annual ROIC = EBIT × (1 − tax rate ÷ 100) ÷ (total equity + net debt) × 100. Net debt may be negative. Invested capital must be positive.</p><p>Use Override to enter an annual ROIC directly when capital data is unavailable. Current ROIC uses the average of all three years, with its own override in Stock.</p><p>Reinvestment rate = (capex + ΔWC + EBIT − EBITDA) ÷ (EBIT × (1 − tax rate ÷ 100)), averaged over the three years. Change in working capital is optional and defaults to zero.</p></div></details>
+
       </div>
-<div class="section-next"><button class="btn" type="button" data-go="valuation">See valuation <span aria-hidden="true">→</span></button></div>
+
     </section>
-    <section class="appview" id="viewValuation" aria-labelledby="valuationTitle" hidden>
-      <div class="section-head"><div><p class="kicker">Quality meets price</p><h2 id="valuationTitle">Valuation</h2><p>Fair value and price bands based on your assumptions.</p></div><button class="btn ghost" type="button" data-go="stock">Edit assumptions</button></div>
+    <section class="appview" id="viewValuation" aria-labelledby="valuationTitle">
+      <div class="section-head"><h2 id="valuationTitle">Valuation</h2></div>
       <p class="validation-message" id="valuationMessage" role="status" hidden></p>
       <div class="valuation-grid">
       <div class="panel results" id="resultsPanel">
         <div class="printonly" id="printStamp"></div>
 
         <div class="verdict">
-          <p class="eyebrow">Verdict</p>
+          <div class="verdict-heading">
+            <p class="eyebrow">Verdict</p>
+            <div class="verdict-tools">
+              <details class="tool-menu stock-search"><summary class="icon-button" aria-label="Search stock library" title="Search stock library"><span class="search-icon" aria-hidden="true"></span></summary><div class="search-content popover">
+      <label for="quickFind">Open an existing stock</label>
+      <div class="launchrow">
+        <input type="text" id="quickFind" placeholder="Search library" autocomplete="off">
+        <button class="btn ghost" id="quickBrowse" type="button">Browse all</button>
+      </div>
+      <div class="quick-results" id="quickResults" hidden></div>
+
+    </div></details>
+              <details class="tool-menu"><summary class="icon-button" aria-label="Edit valuation inputs" title="Edit valuation inputs"><span class="pencil-icon" aria-hidden="true">✎</span></summary>
+                <div class="popover edit-options">
+                  <button type="button" data-go="financials">Edit financials</button>
+                  <button type="button" data-go="stock">Edit assumptions</button>
+                </div>
+              </details>
+            </div>
+          </div>
           <div class="verdict-top">
             <div class="stockname"><span id="rNameTxt">—</span><span class="cmp" id="rCmp"></span></div>
             <div class="zonechip" id="rZone">—</div>
@@ -436,7 +486,7 @@ table { width:100%; border-collapse:collapse }
       </div>
 
       <div class="panel">
-        <p class="eyebrow">Valuation</p>
+        <p class="eyebrow">Valuation metrics</p>
         <table class="mtable">
           <tr><td class="k">P/E <span class="sub">CMP ÷ current-yr EPS</span></td><td class="v" id="rPE">—</td></tr>
           <tr><td class="k">EPS growth (CAGR) <span class="sub">drives the PEG</span></td><td class="v" id="rG">—</td></tr>
@@ -457,30 +507,11 @@ table { width:100%; border-collapse:collapse }
         </table>
       </div>
 
-      <details class="about diagnostics"><summary>How is α derived?</summary><div class="body">
-        <table class="mtable">
-          <tr><td class="k">Moat <span class="sub">sets T basis</span></td><td class="v" id="dMoat">—</td></tr>
-          <tr><td class="k">Fade period T <span class="sub">used</span></td><td class="v" id="dT">—</td></tr>
-          <tr><td class="k">Suggested T <span class="sub">moat or 3-yr trend</span></td><td class="v" id="dTsugg">—</td></tr>
-          <tr><td class="k">Capital-base growth <span class="sub">RR × ROIC</span></td><td class="v" id="dGrowth">—</td></tr>
-          <tr><td class="k">Faded excess-return PV <span class="sub">spread decays to hurdle over T</span></td><td class="v" id="dPVF">—</td></tr>
-          <tr class="em"><td class="k">Exponent α <span class="sub">applied to (h ÷ ROIC)</span></td><td class="v" id="dExpo">—</td></tr>
-          <tr><td class="k">EPS vs reinvestment growth <span class="sub">consistency check</span></td><td class="v" id="dDiverge">—</td></tr>
-        </table>
-        <p class="notes" id="kNote"></p>
-      </div></details>
 
 
 
-      <details class="about">
-        <summary>About this model</summary>
-        <div class="body">
-          <p><b>The idea.</b> A plain PEG treats all growth as equal. But growth costs capital, and ROIC tells you the price. qPEG discounts the PEG for the excess return a business earns over its hurdle: <code>qPEG = PEG × (h/ROIC)^α</code>. Below ~1.0 is reasonably priced; above ~1.25 is expensive.</p>
-          <p><b>ROIC and reinvestment.</b> Annual ROIC is calculated from after-tax EBIT divided by total equity plus net debt. Current ROIC averages all three years. Each annual value and the current value can be overridden. The reinvestment rate is computed per year as <code>(capex + ΔWC + EBIT − EBITDA) ÷ (EBIT × (1 − tax))</code> and averaged over three years. <code>EBIT − EBITDA</code> is just minus depreciation, so the numerator is net reinvestment and the denominator is NOPAT.</p>
-          <p><b>The exponent α is derived, not guessed.</b> The excess return is not held flat: over a fade period T it declines linearly from today's level to the hurdle, while the capital base compounds at <code>RR × ROIC</code>. The model values that fading economic profit and turns it into the exponent <code>α</code> applied to (h/ROIC). T is set by the moat you select, or by the three-year ROIC trend when none is chosen, and stays editable.</p>
-          <p><b>Fair value</b> is the price at the midpoint of the fair band (qPEG 1.0–1.25) on the dividend-inclusive (PEGY) basis. Everything is a screening lens on the numbers you enter, not investment advice. Cyclical businesses need their inputs normalised to mid-cycle first, and three years is a thin basis for estimating a long moat.</p>
-        </div>
-      </details>
+
+
 
     </div>
     </section>
@@ -530,10 +561,36 @@ table { width:100%; border-collapse:collapse }
       </div>
       <p id="sbStatus" class="cloud-state" role="status">Connecting to Supabase…</p>
     </div>
+    <section class="model-reference" aria-label="Model reference">
+      <div class="model-note"><span class="context-label">The model</span><p>qPEG = PEG × (h ÷ ROIC)<sup>α</sup></p><span class="muted-copy">The quality adjustment reflects excess returns and their durability.</span></div>
+      <details class="about">
+        <summary>About this model</summary>
+        <div class="body">
+          <p><b>The idea.</b> A plain PEG treats all growth as equal. But growth costs capital, and ROIC tells you the price. qPEG discounts the PEG for the excess return a business earns over its hurdle: <code>qPEG = PEG × (h/ROIC)^α</code>. Below ~1.0 is reasonably priced; above ~1.25 is expensive.</p>
+          <p><b>ROIC and reinvestment.</b> Annual ROIC is calculated from after-tax EBIT divided by total equity plus net debt. Current ROIC averages all three years. Each annual value and the current value can be overridden. The reinvestment rate is computed per year as <code>(capex + ΔWC + EBIT − EBITDA) ÷ (EBIT × (1 − tax))</code> and averaged over three years. <code>EBIT − EBITDA</code> is just minus depreciation, so the numerator is net reinvestment and the denominator is NOPAT.</p>
+          <p><b>The exponent α is derived, not guessed.</b> The excess return is not held flat: over a fade period T it declines linearly from today's level to the hurdle, while the capital base compounds at <code>RR × ROIC</code>. The model values that fading economic profit and turns it into the exponent <code>α</code> applied to (h/ROIC). T is set by the moat you select, or by the three-year ROIC trend when none is chosen, and stays editable.</p>
+          <p><b>Fair value</b> is the price at the midpoint of the fair band (qPEG 1.0–1.25) on the dividend-inclusive (PEGY) basis. Everything is a screening lens on the numbers you enter, not investment advice. Cyclical businesses need their inputs normalised to mid-cycle first, and three years is a thin basis for estimating a long moat.</p>
+        </div>
+      </details>
+      <details class="about"><summary>ROIC &amp; reinvestment formulas</summary><div class="body"><p>Annual ROIC = EBIT × (1 − tax rate ÷ 100) ÷ (total equity + net debt) × 100. Net debt may be negative. Invested capital must be positive.</p><p>Use Override to enter an annual ROIC directly when capital data is unavailable. Current ROIC uses the average of all three years, with its own override in Assumptions.</p><p>Reinvestment rate = (capex + ΔWC + EBIT − EBITDA) ÷ (EBIT × (1 − tax rate ÷ 100)), averaged over the three years. Change in working capital is optional and defaults to zero.</p></div></details>
+      <details class="about"><summary>Choosing a fade period</summary><div class="body"><p>Excess returns fade linearly to the hurdle over T years. The selected moat sets the suggested T. With None selected, the suggestion uses the three-year ROIC trend. You can edit T and reset it to the suggestion.</p></div></details>
+      <details class="about diagnostics"><summary>How is α derived?</summary><div class="body">
+        <table class="mtable">
+          <tr><td class="k">Moat <span class="sub">sets T basis</span></td><td class="v" id="dMoat">—</td></tr>
+          <tr><td class="k">Fade period T <span class="sub">used</span></td><td class="v" id="dT">—</td></tr>
+          <tr><td class="k">Suggested T <span class="sub">moat or 3-yr trend</span></td><td class="v" id="dTsugg">—</td></tr>
+          <tr><td class="k">Capital-base growth <span class="sub">RR × ROIC</span></td><td class="v" id="dGrowth">—</td></tr>
+          <tr><td class="k">Faded excess-return PV <span class="sub">spread decays to hurdle over T</span></td><td class="v" id="dPVF">—</td></tr>
+          <tr class="em"><td class="k">Exponent α <span class="sub">applied to (h ÷ ROIC)</span></td><td class="v" id="dExpo">—</td></tr>
+          <tr><td class="k">EPS vs reinvestment growth <span class="sub">consistency check</span></td><td class="v" id="dDiverge">—</td></tr>
+        </table>
+        <p class="notes" id="kNote"></p>
+      </div></details>
+    </section>
   </section>
 
   </main>
-  <footer class="foot">qPEG · Quality-adjusted GARP valuation<span>Growth earns its value through returns.</span></footer>
+  <footer class="foot">qPEG · Quality-adjusted GARP valuation</footer>
 </div>
 <script>
 (function(){
@@ -602,7 +659,6 @@ table { width:100%; border-collapse:collapse }
     $('roicSource').textContent=data.roicMode==='manual'?'Manual current ROIC is used in the model.':isFinite(resolved.current)?'Three-year average · '+pct(resolved.current,2):'Complete all three annual ROIC values in Financials, or override current ROIC.';
     [0,1,2].forEach(function(i){
       var label=$('y'+i).value || 'Year '+(i+1);
-      document.querySelector('[data-year="'+i+'"]').textContent=label;
       document.querySelectorAll('table.hist tbody tr').forEach(function(row){
         var input=row.cells[i+1].querySelector('input[type="number"]');
         input.setAttribute('aria-label',row.cells[0].childNodes[0].textContent+' · '+label);
@@ -732,9 +788,12 @@ table { width:100%; border-collapse:collapse }
   function render(){
     syncRoic();
     var r = compute();
+    var hasAnnualReturns=histArr('roicHist').every(isFinite);
+    $('seeValuation').disabled=!(r.ok && hasAnnualReturns && r.name.trim() && ccySym().trim());
+    $('seeValuation').title=$('seeValuation').disabled?'Complete the required assumptions and all three financial years.':'';
     $('workingName').textContent=r.name || 'Untitled stock';
     $('valuationMessage').hidden=r.ok;
-    $('valuationMessage').textContent='Complete the Stock and Financials inputs to calculate a valuation. Current ROIC needs three annual returns or a manual override.';
+    $('valuationMessage').textContent='Complete the Assumptions and Financials inputs to calculate a valuation. Current ROIC needs three annual returns or a manual override.';
     $('TsuggVal').textContent = isFinite(r.Tsugg) ? fmt(r.Tsugg,0)+' yr' : '—';
     $('expoVal').textContent = (r.ok && isFinite(r.expo)) ? fmt(r.expo,2) : '—';
 
@@ -910,6 +969,7 @@ table { width:100%; border-collapse:collapse }
     $('moat').value='none';
     $('Tused').value='7';
     render();
+    switchView('stock');
     $('name').focus();
   });
   $('dlReport').addEventListener('click', function(){
@@ -923,7 +983,7 @@ table { width:100%; border-collapse:collapse }
   $('loadJson').addEventListener('change', function(e){
     var f=e.target.files[0]; if(!f) return;
     var rd=new FileReader();
-    rd.onload=function(){ try{ apply(JSON.parse(rd.result)); }catch(err){ alert('Could not read that file — expected qPEG inputs JSON.'); } };
+    rd.onload=function(){ try{ apply(JSON.parse(rd.result));switchView('valuation'); }catch(err){ alert('Could not read that file — expected qPEG inputs JSON.'); } };
     rd.readAsText(f);
     e.target.value='';
   });
@@ -939,7 +999,8 @@ table { width:100%; border-collapse:collapse }
   var SUPABASE_URL='https://ioqkzuuqsqgupgfqvcqa.supabase.co';
   var SUPABASE_PUBLISHABLE_KEY='sb_publishable_nD7jND224EhmQE4OVxk8HA_FfGIeH_3';
   var localRecords=[], cloudRecords=[], libraryMode='local';
-  var dbClient=null, cloudSession=null, activeId=null, lastSavedData=null, openingStock=false, editedDraft=false;
+  var dbClient=null, cloudSession=null, activeId=null, lastSavedData=null, openingStock=false;
+  var stockSession=0;
   var cloudBusy=false;
 
   function uid(){
@@ -975,22 +1036,24 @@ table { width:100%; border-collapse:collapse }
       }
     }catch(e){localRecords=[];notifyLibrary('Local library could not be read. You can import a backup.',true);}
   }
-  function setSaveMessage(message,dirty){$('saveMessage').textContent=message;$('saveMessage').classList.toggle('dirty',!!dirty);}
   function notifyLibrary(message,bad){$('libraryMessage').textContent=message;$('libraryMessage').style.color=bad?'var(--bad)':'var(--muted)';}
   function notifyCloud(message,type){$('sbStatus').textContent=message;$('sbStatus').className='cloud-state'+(type?' '+type:'');}
   function isDirty(){return activeId!==null && lastSavedData!==null && JSON.stringify(gather())!==lastSavedData;}
   function canDiscard(){return !isDirty() || confirm('This stock has unsaved changes. Discard them and open another stock?');}
   function refreshSaveMessage(){
-    if(activeId!==null) setSaveMessage(isDirty()?'Unsaved changes — click Save to library.':'Saved in '+(libraryMode==='cloud'?'cloud':'local')+' library.',isDirty());
-    else setSaveMessage(editedDraft?'Unsaved draft — click Save to library.':'New stock — save to library to keep it.',editedDraft);
+    var saved=activeId!==null && !isDirty();
+    var status=saved?'Saved in '+libraryMode+' library.':'Unsaved stock changes.';
+    var label='Save '+($('name').value.trim() || 'stock')+' to library';
+    $('saveStock').dataset.saved=String(saved);
+    $('saveStock').setAttribute('aria-label',label);
+    $('saveStock').title=status+' '+label;
+    $('saveMessage').textContent=status;
   }
   function onStockInputsApplied(){
     if(openingStock) return;
-    activeId=null;lastSavedData=null;editedDraft=true;refreshSaveMessage();
+    stockSession++;activeId=null;lastSavedData=null;refreshSaveMessage();
   }
   function switchView(view){
-    if(view==='valuer') view='stock';
-    if(['stock','financials','valuation','library','cloud'].indexOf(view)===-1) view='stock';
     var views={stock:'viewStock',financials:'viewFinancials',valuation:'viewValuation',library:'viewLibrary',cloud:'viewCloud'};
     Object.keys(views).forEach(function(v){$(views[v]).hidden=v!==view;});
     $('viewValuer').hidden=view==='library'||view==='cloud';
@@ -1000,36 +1063,37 @@ table { width:100%; border-collapse:collapse }
     });
     if(view==='library') renderLibrary();
     $('quickFind').value='';$('quickResults').hidden=true;
-    document.querySelectorAll('.file-menu').forEach(function(menu){menu.open=false;});
+    document.querySelectorAll('.file-menu[open], .tool-menu[open]').forEach(function(menu){menu.open=false;});
     window.scrollTo({top:0,behavior:'instant'});
   }
   function setLibraryMode(mode){
     if(mode==='cloud' && !cloudSession){notifyCloud('Sign in first to use the cloud library.','error');switchView('cloud');return;}
     if(mode===libraryMode) {renderLibrary();return;}
     if(!canDiscard()) return;
-    libraryMode=mode;activeId=null;lastSavedData=null;editedDraft=true;
-    $('modeLabel').textContent=mode==='cloud'?'CLOUD LIBRARY':'LOCAL LIBRARY';
+    libraryMode=mode;stockSession++;activeId=null;lastSavedData=null;
+    $('modeLabel').textContent=mode==='cloud'?'Cloud library':'Offline';
     $('refreshCloudBtn').hidden=mode!=='cloud';refreshSaveMessage();renderLibrary();renderQuickResults();
   }
   function openRecord(record){
     if(!canDiscard()) return;
     openingStock=true;try{apply(cleanData(record.payload));}finally{openingStock=false;}
-    activeId=record.id;lastSavedData=JSON.stringify(gather());editedDraft=false;
+    stockSession++;activeId=record.id;lastSavedData=JSON.stringify(gather());
     refreshSaveMessage();switchView('valuation');
     window.scrollTo({top:0,behavior:'smooth'});
   }
   function openById(id){var record=currentRecords().find(function(r){return r.id===id;});if(record)openRecord(record);}
   function newStock(){
     if(!canDiscard()) return;
-    activeId=null;lastSavedData=null;editedDraft=false;
+    stockSession++;activeId=null;lastSavedData=null;
     ['name','cmp','dyield','epsCur','epsFwd','roic','h'].forEach(function(id){$(id).value='';});
     Array.prototype.forEach.call(document.querySelectorAll('table.hist tbody input'),function(el){el.value='';});
     $('roicManual').checked=false;
     document.querySelectorAll('.roicHistManual').forEach(function(input){input.checked=false;});
-    $('years').value='2';$('moat').value='none';$('Tused').value='7';render();refreshSaveMessage();switchView('valuer');$('name').focus();
+    $('years').value='2';$('moat').value='none';$('Tused').value='7';render();refreshSaveMessage();switchView('stock');$('name').focus();
   }
   async function saveStock(){
-    var data;try{data=cleanData(gather());}catch(e){alert(e.message);return;}
+    var submitted=gather(), session=stockSession;
+    var data;try{data=cleanData(submitted);}catch(e){alert(e.message);return;}
     var key=nameKey(data.name), existing=currentRecords().find(function(r){return r.name_key===key && r.id!==activeId;});
     var me=currentRecords().find(function(r){return r.id===activeId;});
     if(existing && me){alert('Another stock with this name already exists. Choose a different name or open that record.');return;}
@@ -1039,10 +1103,10 @@ table { width:100%; border-collapse:collapse }
       var rec={id:id,name:data.name,name_key:key,payload:data,updated_at:now};
       var list=localRecords.filter(function(r){return r.id!==id;}).concat([rec]);
       if(!setLocalRecords(list))return;
-      activeId=id;lastSavedData=JSON.stringify(gather());editedDraft=false;refreshSaveMessage();renderLibrary();renderQuickResults();
+      activeId=id;lastSavedData=JSON.stringify(gather());refreshSaveMessage();renderLibrary();renderQuickResults();
     }else{
       if(!dbClient || !cloudSession){notifyCloud('Cloud session is not connected. Sign in again.','error');return;}
-      $('saveStock').disabled=true;$('saveStock').textContent='Saving…';
+      $('saveStock').disabled=true;
       try{
         var row={name:data.name,name_key:key,payload:data},res;
         var target=me||existing;
@@ -1050,10 +1114,13 @@ table { width:100%; border-collapse:collapse }
         else res=await dbClient.from('qpeg_stocks').insert(Object.assign({user_id:cloudSession.user.id},row)).select('id,name,name_key,payload,updated_at').single();
         if(res.error)throw res.error;
         cloudRecords=cloudRecords.filter(function(r){return r.id!==res.data.id;}).concat([res.data]);
-        activeId=res.data.id;lastSavedData=JSON.stringify(gather());editedDraft=false;
+        if(stockSession===session){
+          activeId=res.data.id;
+          lastSavedData=JSON.stringify(submitted);
+        }
         refreshSaveMessage();renderLibrary();renderQuickResults();notifyCloud('Saved "'+data.name+'" to the cloud.','success');
       }catch(e){alert('Cloud save failed: '+(e.message||e));}
-      finally{$('saveStock').disabled=false;$('saveStock').textContent='Save to library';}
+      finally{$('saveStock').disabled=false;}
     }
   }
   async function deleteRecord(id){
@@ -1067,7 +1134,7 @@ table { width:100%; border-collapse:collapse }
       if(res.error){alert('Cloud delete failed: '+res.error.message);return;}
       cloudRecords=cloudRecords.filter(function(r){return r.id!==id;});
     }
-    if(activeId===id){activeId=null;lastSavedData=null;editedDraft=true;refreshSaveMessage();}
+    if(activeId===id){stockSession++;activeId=null;lastSavedData=null;refreshSaveMessage();}
     renderLibrary();renderQuickResults();notifyLibrary('Deleted "'+rec.name+'".');
   }
   function priceStr(x,c){return isFinite(x)?String(c||'')+fmt(x,0):'—';}
@@ -1116,7 +1183,7 @@ table { width:100%; border-collapse:collapse }
       return String(a.name).localeCompare(String(b.name));
     });
     var tbody=$('stockRows');tbody.replaceChildren();
-    if(!rows.length){var er=document.createElement('tr'),cell=addCell(er,recs.length?'No stocks match your search or filter.':'No stocks yet. Save one from the Valuer or import JSON files.','empty-row');cell.colSpan=7;tbody.appendChild(er);return;}
+    if(!rows.length){var er=document.createElement('tr'),cell=addCell(er,recs.length?'No stocks match your search or filter.':'No stocks yet. Save a stock using its name at the top, or import a JSON file.','empty-row');cell.colSpan=7;tbody.appendChild(er);return;}
     rows.forEach(function(r){
       var s=summaries.get(r.id),tr=document.createElement('tr');
       addCell(tr,r.name);addCell(tr,s?priceStr(s.cmp,r.payload.ccy):'—','numeric');
@@ -1271,26 +1338,58 @@ table { width:100%; border-collapse:collapse }
 
   // Navigation, search, library management
   Array.prototype.forEach.call(document.querySelectorAll('[data-view]'),function(btn){btn.addEventListener('click',function(){switchView(btn.getAttribute('data-view'));});});
-  document.querySelector('.brand').addEventListener('click',function(e){e.preventDefault();switchView('stock');});
+  document.querySelector('.brand').addEventListener('click',function(e){e.preventDefault();switchView('valuation');});
   document.querySelectorAll('[data-go]').forEach(function(button){button.addEventListener('click',function(){switchView(button.dataset.go);});});
-  document.querySelectorAll('[data-year]').forEach(function(button){button.addEventListener('click',function(){
-    document.querySelector('table.hist').dataset.activeYear=button.dataset.year;
-    document.querySelectorAll('[data-year]').forEach(function(tab){var active=tab===button;tab.classList.toggle('active',active);tab.setAttribute('aria-pressed',String(active));});
-  });});
-  document.addEventListener('click',function(e){document.querySelectorAll('.file-menu[open]').forEach(function(menu){if(!menu.contains(e.target))menu.open=false;});});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.file-menu').forEach(function(menu){menu.open=false;});});
+  var menus=document.querySelectorAll('.file-menu, .tool-menu');
+  document.addEventListener('click',function(event){
+    menus.forEach(function(menu){
+      if(!menu.contains(event.target) || event.target.closest('.file-actions button')) menu.open=false;
+    });
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key!=='Escape') return;
+    menus.forEach(function(menu){
+      if(menu.open){menu.open=false;menu.querySelector('summary').focus();}
+    });
+  });
+  document.querySelector('.stock-search').addEventListener('toggle',function(){
+    if(this.open) $('quickFind').focus();
+  });
+
+  // One-finger swipes move to adjacent pages. Leave form editing, zoom and vertical scrolling native.
+  var swipeStart=null;
+  var main=$('mainContent');
+  main.addEventListener('touchstart',function(event){
+    swipeStart=null;
+    if(event.touches.length!==1 || event.target.closest('input,select,button,summary,a,label,.popover')) return;
+    var table=event.target.closest('.tablewrap');
+    if(table && table.scrollWidth>table.clientWidth) return;
+    var touch=event.touches[0];
+    swipeStart={x:touch.clientX,y:touch.clientY};
+  },{passive:true});
+  main.addEventListener('touchcancel',function(){swipeStart=null;},{passive:true});
+  main.addEventListener('touchend',function(event){
+    if(!swipeStart) return;
+    var touch=event.changedTouches[0];
+    var dx=touch.clientX-swipeStart.x, dy=touch.clientY-swipeStart.y;
+    swipeStart=null;
+    if(event.touches.length || Math.abs(dx)<55 || Math.abs(dx)<1.6*Math.abs(dy)) return;
+    var active=document.querySelector('.app-tab.active');
+    var next=dx<0?active.nextElementSibling:active.previousElementSibling;
+    if(next) switchView(next.dataset.view);
+  },{passive:true});
   $('quickBrowse').addEventListener('click',function(){switchView('library');});
   $('quickFind').addEventListener('input',renderQuickResults);
   $('quickFind').addEventListener('keydown',function(e){
     if(e.key==='Escape')$('quickResults').hidden=true;
     if(e.key==='Enter'){var term=nameKey(e.target.value),rec=currentRecords().find(function(r){return nameKey(r.name).includes(term);});if(term&&rec)openRecord(rec);}
   });
-  document.addEventListener('input',function(e){if(e.target.closest && e.target.closest('.inputs')){editedDraft=true;refreshSaveMessage();}});
-  document.addEventListener('change',function(e){if(e.target.closest && e.target.closest('.inputs')){editedDraft=true;refreshSaveMessage();}});
-  $('resetT').addEventListener('click',function(){editedDraft=true;refreshSaveMessage();});
+  document.addEventListener('input',function(e){if(e.target.closest && e.target.closest('.inputs')){refreshSaveMessage();}});
+  document.addEventListener('change',function(e){if(e.target.closest && e.target.closest('.inputs')){refreshSaveMessage();}});
+  $('resetT').addEventListener('click',function(){refreshSaveMessage();});
   $('clearAll').addEventListener('click',function(){
     // Original Clear handler asks for confirmation. Only detach a record when its fields were actually cleared.
-    if(!$('name').value){activeId=null;lastSavedData=null;editedDraft=false;refreshSaveMessage();}
+    if(!$('name').value){stockSession++;activeId=null;lastSavedData=null;refreshSaveMessage();}
   });
   $('saveStock').addEventListener('click',saveStock);
   $('libNew').addEventListener('click',newStock);
@@ -1306,7 +1405,7 @@ table { width:100%; border-collapse:collapse }
   $('sbSignUp').addEventListener('click',function(){cloudLogin(true);});
   $('sbSignOut').addEventListener('click',cloudLogout);
 
-  readLocal();renderLibrary();refreshSaveMessage();applyCloudStatus();switchView('stock');
+  readLocal();renderLibrary();refreshSaveMessage();applyCloudStatus();switchView('valuation');
   initializeSupabase();
 })();
 </script>
