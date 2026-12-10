@@ -122,8 +122,6 @@ table { width:100%; border-collapse:collapse }
 .save-icon::before { content:''; position:absolute; top:-1px; left:3px; width:8px; height:6px; border:1.5px solid currentColor; border-top:0 }
 .save-icon::after { content:''; position:absolute; bottom:-1px; left:3px; width:8px; height:7px; border:1.5px solid currentColor; border-bottom:0; border-radius:1px 1px 0 0 }
 #saveStock[data-saved="true"] { color:#81d9b2 }
-#saveFinancials { min-width:46px; padding:12px 14px }
-#saveFinancials[data-saved="true"] { color:var(--good); border-color:#a9cdbf }
 .file-menu summary { display:grid; place-items:center; min-width:26px; min-height:34px; border-left:1px solid #597594; color:#e4efff; border-radius:0 9px 9px 0 }
 .file-menu summary:hover { background:#315579 }
 .popover,.file-actions { position:absolute; right:0; top:calc(100% + 10px); z-index:20; border:1px solid #4b6a8b; border-radius:14px; padding:16px; color:#eef5ff; background:#163657; box-shadow:0 16px 36px #071b3a55 }
@@ -198,7 +196,7 @@ table { width:100%; border-collapse:collapse }
 .stock-identity { display:flex; align-items:center; gap:8px; min-width:0 }
 .stock-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .stocktable .stock-heading::before { display:none }
-.stocktable .numeric { overflow-wrap:anywhere }
+.stocktable .numeric { overflow-wrap:anywhere; text-align:center }
 .stocktable .tools { display:flex; align-items:center; gap:6px; flex-shrink:0 }
 .mini-btn { border:1px solid var(--line); background:white; color:var(--accent); padding:5px 10px; border-radius:7px; min-height:32px; font:500 13px var(--disp) }
 .mini-btn:hover { background:#edf3fa }.mini-btn.danger { color:var(--bad) }
@@ -236,11 +234,11 @@ table { width:100%; border-collapse:collapse }
   .valuation-grid { grid-template-columns:1fr }
 }
 @media (max-width:760px) {
-  .wrap { padding:0 16px calc(88px + env(safe-area-inset-bottom)) }
+  .wrap { padding:0 16px calc(64px + env(safe-area-inset-bottom)) }
   .mast { padding:22px 4px; gap:10px }.wordmark { font-size:29px }.brand-description { display:none }
-  .app-tabs { position:fixed; z-index:30; bottom:0; left:0; right:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px; margin:0; padding:7px 10px calc(9px + env(safe-area-inset-bottom)); border:0; border-top:1px solid var(--line); background:#fffffff5; backdrop-filter:blur(16px) }
-  .app-tab { flex-direction:column; gap:5px; font-size:12px; padding:8px 0; border:0; border-radius:10px; min-height:63px }
-  .app-tab.active { background:#e7eef8 }.nav-icon { font-size:25px }.nav-count { display:none }
+  .app-tabs { position:fixed; z-index:30; bottom:0; left:0; right:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px; margin:0; padding:4px 10px calc(5px + env(safe-area-inset-bottom)); border:0; border-top:1px solid var(--line); background:#fffffff5; backdrop-filter:blur(16px) }
+  .app-tab { flex-direction:column; gap:2px; font-size:12px; padding:4px 0; border:0; border-radius:8px; min-height:48px }
+  .app-tab.active { background:#e7eef8 }.nav-icon { font-size:20px }.nav-count { display:none }
   .appview { padding:2px 2px 24px; scrollbar-gutter:auto }
   .section-head { margin-bottom:20px; gap:12px }h2 { font-size:27px }
   .section-head p { font-size:14px }.section-head .btn { padding:11px 14px; font-size:14px }
@@ -311,8 +309,7 @@ table { width:100%; border-collapse:collapse }
     <button class="app-tab" type="button" data-view="cloud" aria-controls="viewCloud" aria-current="false"><span class="nav-icon" aria-hidden="true">◉</span><span>Account</span></button>
   </nav>
   <main id="mainContent">
-    <section class="appview" id="viewValuation" aria-labelledby="valuationTitle">
-      <div class="section-head"><h2 id="valuationTitle">Valuation</h2></div>
+    <section class="appview" id="viewValuation" aria-label="Valuation">
       <p class="validation-message" id="valuationMessage" role="status" hidden></p>
       <div class="valuation-grid">
       <div class="panel results" id="resultsPanel">
@@ -396,16 +393,14 @@ table { width:100%; border-collapse:collapse }
       </div>
 
       <div class="panel">
-        <p class="eyebrow">GARP price bands</p>
-        <table class="bands">
+        <table class="bands" aria-label="GARP price bands">
           <thead><tr><th>Zone</th><th>qPEG</th><th>Price range</th></tr></thead>
           <tbody id="bandBody"></tbody>
         </table>
       </div>
 
       <div class="panel">
-        <p class="eyebrow">Valuation metrics</p>
-        <table class="mtable">
+        <table class="mtable" aria-label="Valuation metrics">
           <tr><td class="k">P/E <span class="sub">CMP ÷ current-yr EPS</span></td><td class="v" id="rPE">—</td></tr>
           <tr><td class="k">EPS growth (CAGR) <span class="sub">drives the PEG</span></td><td class="v" id="rG">—</td></tr>
           <tr><td class="k">Reinvestment-supported growth <span class="sub">RR × ROIC · feeds α</span></td><td class="v" id="rGReinv">—</td></tr>
@@ -418,8 +413,7 @@ table { width:100%; border-collapse:collapse }
       </div>
     </div>
     </section>
-    <section class="appview inputs" id="viewFinancials" aria-labelledby="financialsTitle" inert>
-      <div class="section-head"><div><h2 id="financialsTitle">Financials</h2><p>Market inputs, assumptions and three years of financials.</p></div></div>
+    <section class="appview inputs" id="viewFinancials" aria-label="Financials" inert>
       <div class="financial-grid">
 <div class="panel market-panel">
         <p class="eyebrow">Market &amp; growth</p>
@@ -502,7 +496,7 @@ table { width:100%; border-collapse:collapse }
 
       </div>
 <div class="panel history-panel">
-        <div class="panel-heading"><p class="eyebrow">Annual financials</p><div><p class="muted-copy">Enter amounts in the same unit, oldest year first. Change in working capital is optional.</p></div></div>
+        <div class="panel-heading"><p class="eyebrow">Annual financials</p></div>
         <table class="hist" aria-label="Three years of financial metrics">
           <colgroup><col class="metric-column"><col span="3"></colgroup>
           <thead>
@@ -547,7 +541,7 @@ table { width:100%; border-collapse:collapse }
       </div>
       </div>
       <div class="section-next">
-        <button class="btn ghost" id="saveFinancials" type="button" aria-label="Save stock to library" title="Save stock to library" aria-describedby="financialSaveMessage"><span class="save-icon" aria-hidden="true"></span></button>
+        <button class="btn" id="saveFinancials" type="button" aria-label="Save stock to library" title="Save stock to library" aria-describedby="financialSaveMessage">Save</button>
         <button class="btn" id="seeValuation" type="button" data-go="valuation" disabled>See valuation</button>
         <span class="visually-hidden" id="financialSaveMessage" role="status"></span>
       </div>
